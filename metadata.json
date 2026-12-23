@@ -1,0 +1,6 @@
+{
+  "name": "HOME CAFFE – Global Coffee Marketplace",
+  "description": "Discover the World of Coffee — international marketplace for specialty coffee beans, espresso machines, grinders, barista accessories, wholesale lots, and coffee-producing origins.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

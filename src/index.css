@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-arabic: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --cc-bg-canvas: #FFFFFF;
+    --cc-bg-surface: #F8F7F4;
+    --cc-bg-subtle: #FAFAFA;
+    --cc-text-primary: #18181B;
+    --cc-text-muted: #52525B;
+    --cc-border-subtle: #E6E0D6;
+    --cc-accent-gold: #9A6B2F;
+    --cc-accent-gold-hover: #825824;
+    color-scheme: light;
+  }
+
+  html {
+    background-color: var(--cc-bg-canvas);
+    color: var(--cc-text-primary);
+    scrollbar-color: #D4CFC7 #FAFAFA;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cc-bg-canvas);
+    color: var(--cc-text-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FAFAFA;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D6CFC3;
+    border-radius: 9999px;
+    border: 2px solid #FAFAFA;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B8AE9E;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[dir="rtl"] body,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] .font-display {
+    font-family: var(--font-arabic);
+    letter-spacing: 0 !important;
+  }
+
+  html[dir="rtl"] [class*="tracking-"] {
+    letter-spacing: 0 !important;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered marketplace user account and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer", "seller", "manufacturer", "admin"] },
+        "companyName": { "type": "string", "maxLength": 140 },
+        "country": { "type": "string", "maxLength": 80 },
+        "preferredCurrency": { "type": "string", "enum": ["USD", "EUR", "GBP", "MAD"] },
+        "preferredLocale": { "type": "string", "enum": ["en", "ar", "fr", "es", "de", "it", "pt", "zh"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace coffee product, machine, accessory, or equipment listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "subcategory": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "originCountry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "priceUsd": { "type": "number" },
+        "wholesalePriceUsd": { "type": "number" },
+        "wholesaleMinQty": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "unitWeightGrams": { "type": "number" },
+        "dimensionsCm": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "dataOrigin": { "type": "string", "enum": ["verified_reference", "sample_demo", "seller_listed"] },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "brand", "category", "subcategory", "originCountry", "description", "priceUsd", "stock", "dataOrigin", "sellerId", "sellerName", "published", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified buyer review on a product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "authorId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer retail or wholesale order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "shippingCountry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "shippingAddress": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "MAD"] },
+        "totalAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["bank_transfer", "cod", "cmi_pending_merchant", "card_unconfigured", "paypal_unconfigured"] },
+        "status": { "type": "string", "enum": ["pending_payment", "confirmed", "preparing", "shipped", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "customerId", "customerName", "customerEmail", "shippingCountry", "shippingAddress", "currency", "totalAmount", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to an order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "quantity": { "type": "integer" },
+        "unitPriceUsd": { "type": "number" }
+      },
+      "required": ["id", "orderId", "productId", "productName", "quantity", "unitPriceUsd"]
+    },
+    "RfqRequest": {
+      "title": "RfqRequest",
+      "description": "Wholesale Request for Quotation submitted by a buyer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerCompany": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "quantity": { "type": "integer" },
+        "destinationCountry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["submitted", "quoted", "accepted", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "buyerId", "buyerCompany", "productId", "productName", "quantity", "destinationCountry", "status", "createdAt", "updatedAt"]
+    },
+    "VendorApplication": {
+      "title": "VendorApplication",
+      "description": "Manufacturer, wholesaler, or retail seller verification application",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "vendorType": { "type": "string", "enum": ["retail_seller", "manufacturer", "wholesaler"] },
+        "country": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "registrationNumber": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "applicantId", "companyName", "vendorType", "country", "registrationNumber", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile containing PII and role"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Global coffee marketplace catalog products"
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Product reviews subcollection"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with strict owner/admin access"
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items under an order"
+    },
+    "/rfqs/{rfqId}": {
+      "schema": { "$ref": "#/entities/RfqRequest" },
+      "description": "B2B wholesale Request for Quotation submissions"
+    },
+    "/vendorApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/VendorApplication" },
+      "description": "Seller, manufacturer, and wholesaler verification requests"
+    }
+  }
+}
