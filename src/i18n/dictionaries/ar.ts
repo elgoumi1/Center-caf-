@@ -1,6 +1,8 @@
 import { UiDictionary } from '../types';
+import { SHOWCASE_UI } from '../showcaseTranslations';
 
 export const AR_DICTIONARY: UiDictionary = {
+  ...SHOWCASE_UI.ar,
   tagline: 'اكتشف عالم القهوة',
   heroTitle: 'السوق العالمي المتكامل للقهوة وآلات التحضير والتجارة الدولية',
   heroSubtitle:
@@ -479,7 +481,7 @@ export const AR_DICTIONARY: UiDictionary = {
   footerComplianceNotice:
     'دليل تجارة مختصة خالٍ من الكحول بنسبة 100%: تحمل ملفات المصنّعين والمقاهي شفافية المصادر مع الدفع المباشر عبر السلة والطلب عبر واتساب (+212 714 640 107). العلامات التجارية المذكورة للتعريف فقط.',
   footerCopyrightSuffix: 'CENTER CAFFE – عالم القهوة',
-  footerBottomRight: 'عملات متعددة (USD / EUR / GBP / MAD) · 5 لغات تشمل العربية RTL',
+  footerBottomRight: 'عملات متعددة (USD / EUR / GBP / MAD) · 10 لغات تشمل العربية RTL',
 
   utilityLight: 'فاتح',
   utilityDark: 'داكن',

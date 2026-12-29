@@ -1,6 +1,8 @@
 import { UiDictionary } from '../types';
+import { SHOWCASE_UI } from '../showcaseTranslations';
 
 export const FR_DICTIONARY: UiDictionary = {
+  ...SHOWCASE_UI.fr,
   tagline: 'Découvrez le Monde du Café',
   heroTitle: 'La Place de Marché Mondiale du Café, Équipements & Négoce',
   heroSubtitle:
@@ -479,7 +481,7 @@ export const FR_DICTIONARY: UiDictionary = {
   footerComplianceNotice:
     "Annuaire Spécialisé 100% Sans Alcool : Les fiches fabricants et cafés offrent une transparence vérifiée avec paiement direct au panier et commande WhatsApp (+212 714 640 107). Marques citées à titre d'identification uniquement.",
   footerCopyrightSuffix: 'CENTER CAFFE – LE MONDE DU CAFÉ',
-  footerBottomRight: 'Multi-Devises (USD / EUR / GBP / MAD) · 5 Langues dont Arabe RTL',
+  footerBottomRight: 'Multi-Devises (USD / EUR / GBP / MAD) · 10 Langues dont Arabe RTL',
 
   utilityLight: 'Clair',
   utilityDark: 'Sombre',

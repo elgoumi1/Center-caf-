@@ -24,9 +24,14 @@ const OG_LOCALE_MAP: Record<Locale, string> = {
   fr: 'fr_FR',
   es: 'es_ES',
   de: 'de_DE',
+  it: 'it_IT',
+  pt: 'pt_BR',
+  zh: 'zh_CN',
+  ja: 'ja_JP',
+  tr: 'tr_TR',
 };
 
-const DEFAULT_HERO_IMAGE = '/assets/images/hero_center_caffe_clean.jpg';
+const DEFAULT_HERO_IMAGE = '/src/assets/images/hero_3d_center_caffe_1798545586375.jpg';
 
 function toAbsoluteUrl(pathOrUrl: string, originUrl: string): string {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;

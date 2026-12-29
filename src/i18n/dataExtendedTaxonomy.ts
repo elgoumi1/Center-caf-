@@ -1,0 +1,128 @@
+import { ExtendedLocale } from '../types/marketplace';
+
+export const EXTENDED_CATEGORY_TRANSLATIONS: Record<
+  string,
+  Record<ExtendedLocale, { name: string; description: string }>
+> = {
+  'Coffee Beans': {
+    it: { name: 'Caffè in Grani', description: 'Chicchi verdi e tostati Arabica, Robusta, Liberica ed Excelsa mono-origine.' },
+    pt: { name: 'Grãos de Café', description: 'Grãos verdes e torrados Arábica, Robusta, Liberica, Excelsa e microlotes.' },
+    zh: { name: '咖啡豆', description: '精选阿拉比卡、罗布斯塔、利比里卡生豆与单一产区精品熟豆。' },
+    ja: { name: 'コーヒー豆', description: 'アラビカ、ロブスタ、シングルオリジンの生豆および焙煎豆。' },
+    tr: { name: 'Kahve Çekirdeği', description: 'Yeşil ve kavrulmuş Arabica, Robusta ve tek kökenli nitelikli çekirdekler.' },
+  },
+  'Ground Coffee': {
+    it: { name: 'Caffè Macinato', description: 'Macinatura di precisione per espresso, moka, filtro, turco e French press.' },
+    pt: { name: 'Café Moído', description: 'Moagem precisa para espresso, filtro, turco, prensa francesa e moka.' },
+    zh: { name: '咖啡粉', description: '适配意式浓缩、手冲、法压、摩卡壶与土耳其咖啡的精细研磨。' },
+    ja: { name: 'レギュラーコーヒー（粉）', description: 'エスプレッソ、ドリップ、フレンチプレス、モカ用の精密挽き。' },
+    tr: { name: 'Öğütülmüş Kahve', description: 'Espresso, filtre, Türk kahvesi, French press ve moka için hassas öğütüm.' },
+  },
+  'Coffee Capsules & Pods': {
+    it: { name: 'Capsule e Cialde', description: 'Capsule in alluminio e compostabili compatibili Nespresso, Dolce Gusto, Lavazza ed ESE.' },
+    pt: { name: 'Cápsulas e Sachês', description: 'Cápsulas de alumínio e compostáveis para Nespresso, Dolce Gusto, Lavazza e ESE.' },
+    zh: { name: '胶囊与咖啡包', description: '兼容 Nespresso、Dolce Gusto、Lavazza、ESE 的铝制与可降解胶囊。' },
+    ja: { name: 'カプセル＆ポッド', description: 'Nespresso、Dolce Gusto、Lavazza、ESE対応のアルミ・堆肥化可能カプセル。' },
+    tr: { name: 'Kapsül ve Podlar', description: 'Nespresso, Dolce Gusto, Lavazza ve ESE uyumlu alüminyum ve kompostlanabilir kapsüller.' },
+  },
+  'Instant Coffee': {
+    it: { name: 'Caffè Solubile', description: 'Cristalli liofilizzati, bustine 3-in-1 e vasetti premium solubili.' },
+    pt: { name: 'Café Solúvel', description: 'Cristais liofilizados, sachês 3 em 1 e vidros solúveis premium.' },
+    zh: { name: '速溶咖啡', description: '冻干咖啡晶体、三合一速溶包与精品玻璃瓶速溶系列。' },
+    ja: { name: 'インスタントコーヒー', description: 'フリーズドライ結晶、3in1スティック、プレミアム瓶入りコーヒー。' },
+    tr: { name: 'Hazır Kahve', description: 'Dondurularak kurutulmuş kristaller, 3’ü 1 arada paketler ve cam kavanozlar.' },
+  },
+  'Coffee Machines': {
+    it: { name: 'Macchine da Caffè', description: 'Macchine espresso domestiche, commerciali, automatiche e a capsule.' },
+    pt: { name: 'Máquinas de Café', description: 'Máquinas de espresso residenciais, comerciais, automáticas e de cápsulas.' },
+    zh: { name: '咖啡机', description: '家用、商用半自动浓缩、全自动及胶囊咖啡机设备。' },
+    ja: { name: 'コーヒーマシン', description: '家庭用・業務用エスプレッソ、全自動、カプセル式マシン。' },
+    tr: { name: 'Kahve Makineleri', description: 'Ev tipi, ticari espresso, tam otomatik ve kapsüllü kahve makineleri.' },
+  },
+  'Coffee Grinders': {
+    it: { name: 'Macinacaffè', description: 'Macine piane e coniche, manuali, monodose e commerciali.' },
+    pt: { name: 'Moedores de Café', description: 'Mós planas e cônicas, manuais, dose única e comerciais.' },
+    zh: { name: '咖啡磨豆机', description: '平刀与锥刀商用电动磨豆机、单杯定量及手摇磨豆器。' },
+    ja: { name: 'コーヒーグラインダー', description: 'フラット・コニカル刃、電動・手動、シングルドーズ・業務用。' },
+    tr: { name: 'Kahve Öğütücüler', description: 'Düz ve konik bıçaklı, manuel, tek doz ve ticari öğütücüler.' },
+  },
+  'Coffee Accessories': {
+    it: { name: 'Accessori Barista', description: 'Portafiltri, pressini calibrati, lattiere, bilance e kit di pulizia.' },
+    pt: { name: 'Acessórios Barista', description: 'Porta-filtros, tampers calibrados, leiteiras, balanças e limpeza.' },
+    zh: { name: '咖啡师配件', description: '手柄粉碗、压粉锤、拉花缸、电子秤与专业清洁工具。' },
+    ja: { name: 'バリスタアクセサリー', description: 'ポルタフィルター、タンパー、ピッチャー、スケール、洗浄用品。' },
+    tr: { name: 'Barista Aksesuarları', description: 'Portafiltreler, tamperlar, süt potları, hassas teraziler ve temizlik kitleri.' },
+  },
+  'Coffee Ingredients & Derivatives': {
+    it: { name: 'Ingredienti e Sciroppi', description: 'Sciroppi botanici, matcha cerimoniale, tè freddi, salse e basi analcoliche.' },
+    pt: { name: 'Ingredientes e Xaropes', description: 'Xaropes artesanais, matcha cerimonial, chás gelados e caldas.' },
+    zh: { name: '糖浆与饮品原料', description: '风味糖浆、宇治抹茶、冷萃茶底、酱料与无酒精特调原料。' },
+    ja: { name: 'シロップ＆原材料', description: 'フレーバーシロップ、宇治抹茶、コールドブリュー、ソース類。' },
+    tr: { name: 'Şuruplar ve Hammaddeler', description: 'Aromalı şuruplar, seremonik matcha, soğuk çay ve soslar.' },
+  },
+  'Coffee Roasting & Production': {
+    it: { name: 'Tostatrici e Impianti', description: 'Tostatrici artigianali e industriali, confezionatrici e controllo qualità.' },
+    pt: { name: 'Equipamentos de Torra', description: 'Torradores artesanais e industriais, empacotamento e laboratório.' },
+    zh: { name: '烘焙与生产设备', description: '精品与工业咖啡烘焙机、自动包装线与品控检测仪器。' },
+    ja: { name: '焙煎・製造設備', description: '小型・業務用焙煎機、包装ライン、品質検査機器。' },
+    tr: { name: 'Kavurma ve Üretim Ekipmanı', description: 'Artizan ve endüstriyel kavurma makineleri ve paketleme sistemleri.' },
+  },
+  'Professional Equipment': {
+    it: { name: 'Attrezzature HoReCa', description: 'Macchine espresso ad alto volume, sistemi filtrazione acqua e banchi bar.' },
+    pt: { name: 'Equipamentos Profissionais', description: 'Máquinas de alto volume, filtragem de água e bancadas HoReCa.' },
+    zh: { name: '商用专业设备', description: '高产能商用咖啡机、净水软化系统与专业吧台工作站。' },
+    ja: { name: '業務用プロ機材', description: '高出力マシン、浄水フィルター、カフェバー設備一式。' },
+    tr: { name: 'Profesyonel Ekipmanlar', description: 'Yüksek kapasiteli makineler, su arıtma ve bar sistemleri.' },
+  },
+  'Furniture & Café Supplies': {
+    it: { name: 'Tazzine e Forniture Bar', description: 'Tazze in porcellana, bicchieri d’asporto ecologici e arredi café.' },
+    pt: { name: 'Louças e Suprimentos', description: 'Xícaras de porcelana, copos sustentáveis e mobiliário para cafeterias.' },
+    zh: { name: '咖啡厅器具耗材', description: '骨瓷咖啡杯、环保外带杯与精品咖啡馆配套用品。' },
+    ja: { name: 'カフェ用品・食器', description: '磁器カップ、エコテイクアウトカップ、店舗備品。' },
+    tr: { name: 'Kafe Mobilya ve Malzemeleri', description: 'Porselen fincanlar, çevre dostu bardaklar ve kafe ekipmanları.' },
+  },
+  'Spare Parts & Maintenance': {
+    it: { name: 'Ricambi e Manutenzione', description: 'Guarnizioni, doccette, valvole, filtri e decalcificanti originali.' },
+    pt: { name: 'Peças e Manutenção', description: 'Vedações, chuveiros, válvulas, filtros e descalcificantes originais.' },
+    zh: { name: '备件与保养维护', description: '原厂冲煮头密封圈、分水网、阀门、滤芯与除垢保养套装。' },
+    ja: { name: '交換部品・メンテナンス', description: 'ガスケット、シャワースクリーン、バルブ、浄水・洗浄剤。' },
+    tr: { name: 'Yedek Parça ve Bakım', description: 'Orijinal contalar, duş süzgeçleri, valfler ve kireç çözücüler.' },
+  },
+};
+
+export const EXTENDED_REGIONS: Record<string, Record<ExtendedLocale, string>> = {
+  Europe: { it: 'Europa', pt: 'Europa', zh: '欧洲', ja: 'ヨーロッパ', tr: 'Avrupa' },
+  'North America': { it: 'Nord America', pt: 'América do Norte', zh: '北美洲', ja: '北アメリカ', tr: 'Kuzey Amerika' },
+  'South America': { it: 'Sud America', pt: 'América do Sul', zh: '南美洲', ja: '南アメリカ', tr: 'Güney Amerika' },
+  Asia: { it: 'Asia', pt: 'Ásia', zh: '亚洲', ja: 'アジア', tr: 'Asya' },
+  Africa: { it: 'Africa', pt: 'África', zh: '非洲', ja: 'アフリカ', tr: 'Afrika' },
+  'Middle East': { it: 'Medio Oriente', pt: 'Oriente Médio', zh: '中东', ja: '中東', tr: 'Orta Doğu' },
+  Oceania: { it: 'Oceania', pt: 'Oceania', zh: '大洋洲', ja: 'オセアニア', tr: 'Okyanusya' },
+};
+
+export const EXTENDED_COUNTRIES: Record<string, Record<ExtendedLocale, string>> = {
+  Brazil: { it: 'Brasile', pt: 'Brasil', zh: '巴西', ja: 'ブラジル', tr: 'Brezilya' },
+  Colombia: { it: 'Colombia', pt: 'Colômbia', zh: '哥伦比亚', ja: 'コロンビア', tr: 'Kolombiya' },
+  Ethiopia: { it: 'Etiopia', pt: 'Etiópia', zh: '埃塞俄比亚', ja: 'エチオピア', tr: 'Etiyopya' },
+  Italy: { it: 'Italia', pt: 'Itália', zh: '意大利', ja: 'イタリア', tr: 'İtalya' },
+  Switzerland: { it: 'Svizzera', pt: 'Suíça', zh: '瑞士', ja: 'スイス', tr: 'İsviçre' },
+  Germany: { it: 'Germania', pt: 'Alemanha', zh: '德国', ja: 'ドイツ', tr: 'Almanya' },
+  France: { it: 'Francia', pt: 'França', zh: '法国', ja: 'フランス', tr: 'Fransa' },
+  Netherlands: { it: 'Paesi Bassi', pt: 'Países Baixos', zh: '荷兰', ja: 'オランダ', tr: 'Hollanda' },
+  'United States': { it: 'Stati Uniti', pt: 'Estados Unidos', zh: '美国', ja: 'アメリカ', tr: 'ABD' },
+  Morocco: { it: 'Marocco', pt: 'Marrocos', zh: '摩洛哥', ja: 'モロッコ', tr: 'Fas' },
+  Japan: { it: 'Giappone', pt: 'Japão', zh: '日本', ja: '日本', tr: 'Japonya' },
+  Turkey: { it: 'Turchia', pt: 'Turquia', zh: '土耳其', ja: 'トルコ', tr: 'Türkiye' },
+  Spain: { it: 'Spagna', pt: 'Espanha', zh: '西班牙', ja: 'スペイン', tr: 'İspanya' },
+  'United Kingdom': { it: 'Regno Unito', pt: 'Reino Unido', zh: '英国', ja: 'イギリス', tr: 'Birleşik Krallık' },
+  Vietnam: { it: 'Vietnam', pt: 'Vietnã', zh: '越南', ja: 'ベトナム', tr: 'Vietnam' },
+  Indonesia: { it: 'Indonesia', pt: 'Indonésia', zh: '印度尼西亚', ja: 'インドネシア', tr: 'Endonezya' },
+  Kenya: { it: 'Kenya', pt: 'Quênia', zh: '肯尼亚', ja: 'ケニア', tr: 'Kenya' },
+  Guatemala: { it: 'Guatemala', pt: 'Guatemala', zh: '危地马拉', ja: 'グアテマラ', tr: 'Guatemala' },
+  'Costa Rica': { it: 'Costa Rica', pt: 'Costa Rica', zh: '哥斯达黎加', ja: 'コスタリカ', tr: 'Kosta Rika' },
+  Peru: { it: 'Perù', pt: 'Peru', zh: '秘鲁', ja: 'ペルー', tr: 'Peru' },
+  Honduras: { it: 'Honduras', pt: 'Honduras', zh: '洪都拉斯', ja: 'ホンジュラス', tr: 'Honduras' },
+  Mexico: { it: 'Messico', pt: 'México', zh: '墨西哥', ja: 'メキシコ', tr: 'Meksika' },
+  India: { it: 'India', pt: 'Índia', zh: '印度', ja: 'インド', tr: 'Hindistan' },
+  Jamaica: { it: 'Giamaica', pt: 'Jamaica', zh: '牙买加', ja: 'ジャマイカ', tr: 'Jamaika' },
+};

@@ -1,6 +1,8 @@
 import { UiDictionary } from '../types';
+import { SHOWCASE_UI } from '../showcaseTranslations';
 
 export const EN_DICTIONARY: UiDictionary = {
+  ...SHOWCASE_UI.en,
   tagline: 'Discover the World of Coffee',
   heroTitle: 'The Global Marketplace for Coffee Craft, Trade & Machinery',
   heroSubtitle:
@@ -479,7 +481,7 @@ export const EN_DICTIONARY: UiDictionary = {
   footerComplianceNotice:
     '100% Non-Alcoholic Specialty Trade Directory: Manufacturer and café profiles carry verified sourcing transparency with direct cart checkout and WhatsApp (+212 714 640 107) ordering. Third-party trademarks are cited strictly for directory identification.',
   footerCopyrightSuffix: 'CENTER CAFFE – THE WORLD OF COFFEE',
-  footerBottomRight: 'Multi-Currency (USD / EUR / GBP / MAD) · 5 Languages incl. Arabic RTL',
+  footerBottomRight: 'Multi-Currency (USD / EUR / GBP / MAD) · 10 Languages incl. Arabic RTL',
 
   utilityLight: 'Light',
   utilityDark: 'Dark',

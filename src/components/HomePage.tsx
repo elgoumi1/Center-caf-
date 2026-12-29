@@ -1,1125 +1,363 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
-  CheckCircle2,
-  ChevronRight,
-  Coffee,
-  CupSoda,
-  Factory,
+  Gem,
   Globe,
-  Globe2,
-  Handshake,
-  Mail,
-  MonitorSmartphone,
-  PackageCheck,
-  Phone,
-  Shield,
+  Headphones,
   ShieldCheck,
+  ShoppingCart,
   Star,
-  Zap,
+  Truck,
 } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
-import { INTERNATIONAL_BRANDS, ORIGIN_COUNTRIES } from '../data/brandsAndOrigins';
-import { PRODUCT_CATEGORIES } from '../data/categories';
-import SpecialtyCoffeeShowcase from './SpecialtyCoffeeShowcase';
-import { WORLD_LEADING_BRAND_TILES } from './BrandMarkLogo';
-import { ProductCard } from './ProductCard';
-import { SmartSearchBar } from './SmartSearchBar';
-import { WhatsAppIcon } from './WhatsAppIcon';
 import {
-  translateBrand,
-  translateCategoryDescription,
-  translateCategoryName,
-  translateNewsArticle,
-  translateOrigin,
-} from '../i18n';
-import { COFFEE_BLOG_ARTICLES } from '../data/coffeeBlog';
-import { translateBlogArticle } from '../i18n/dataBlog';
+  BEST_SELLER_SHOWCASE_ITEMS,
+  COFFEE_CATEGORY_TILES,
+  NEW_ARRIVALS_SHOWCASE_ITEMS,
+  ShowcaseProductItem,
+} from '../data/homepageShowcase';
+import { SHOWCASE_PRODUCT_TRANSLATIONS } from '../i18n/showcaseTranslations';
+import { formatCurrency } from '../utils/marketplaceEngine';
+import { ShowcasePackshot } from './ShowcasePackshot';
 
-type ShowcaseTab = 'best' | 'machines' | 'accessories' | 'arrivals' | 'offers';
+const CoffeeBeanMark: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+    <ellipse cx="12" cy="12" rx="6.8" ry="9.6" transform="rotate(28 12 12)" fill="#7A4924" />
+    <path
+      d="M15.4 4.8C12.2 8 11.8 11.3 12 12C12.2 12.7 11.7 16 8.6 19.2"
+      stroke="#F7EFE3"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+    />
+  </svg>
+);
 
 export const HomePage: React.FC = () => {
-  const { dict, locale, navigate, products, newsArticles, recentlyViewedIds } = useMarketplace();
-  const [activeTab, setActiveTab] = useState<ShowcaseTab>('best');
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSaved, setNewsletterSaved] = useState(false);
+  const { navigate, addToCart, currency, dict, locale } = useMarketplace();
+  const [addedFeedbackId, setAddedFeedbackId] = useState<string | null>(null);
 
-  const showcasedProducts = useMemo(() => {
-    const published = products.filter((p) => p.published);
-    switch (activeTab) {
-      case 'machines':
-        return published
-          .filter((p) => p.category === 'Coffee Machines' || p.category === 'Professional Equipment')
-          .slice(0, 6);
-      case 'accessories':
-        return published
-          .filter(
-            (p) =>
-              p.category === 'Coffee Accessories' ||
-              p.category === 'Coffee Grinders' ||
-              p.category === 'Spare Parts & Maintenance'
-          )
-          .slice(0, 6);
-      case 'arrivals':
-        return published.filter((p) => p.newArrival).slice(0, 6);
-      case 'offers':
-        return published.filter((p) => (p.specialOfferPct ?? 0) > 0).slice(0, 6);
-      case 'best':
-      default:
-        return published.filter((p) => p.bestSeller || p.featured).slice(0, 6);
-    }
-  }, [products, activeTab]);
+  const categoryLabels: Record<string, string> = {
+    'instant-coffee': dict.refCatInstant,
+    'ground-coffee': dict.refCatGround,
+    'coffee-beans': dict.refCatBeans,
+    'capsules-pods': dict.refCatCapsules,
+    'coffee-machines': dict.refCatMachines,
+    accessories: dict.refCatAccessories,
+  };
 
-  const recentlyViewed = useMemo(
-    () =>
-      recentlyViewedIds
-        .map((id) => products.find((p) => p.id === id))
-        .filter((p): p is NonNullable<typeof p> => Boolean(p))
-        .slice(0, 3),
-    [recentlyViewedIds, products]
-  );
+  const handleAdd = (item: ShowcaseProductItem) => {
+    addToCart(item.product, 1);
+    setAddedFeedbackId(item.product.id);
+    window.setTimeout(() => {
+      setAddedFeedbackId((prev) => (prev === item.product.id ? null : prev));
+    }, 1200);
+  };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsletterEmail.trim() || !newsletterEmail.includes('@')) return;
-    setNewsletterSaved(true);
-    setNewsletterEmail('');
+  const renderShowcaseCard = (item: ShowcaseProductItem) => {
+    const isAdded = addedFeedbackId === item.product.id;
+    const translated = SHOWCASE_PRODUCT_TRANSLATIONS[item.product.id]?.[locale];
+    const line2 = translated?.displayLine2 ?? item.displayLine2;
+    const localizedName = translated?.name ?? item.product.name;
+    const primaryPrice = formatCurrency(item.product.priceUsd, currency);
+    const secondaryPrice =
+      currency === 'MAD'
+        ? `≈ $${item.product.priceUsd.toFixed(2)}`
+        : `≈ ${item.approxMad} MAD`;
+
+    return (
+      <article
+        key={item.product.id}
+        className="group flex flex-col justify-between bg-[#FFFDF9] border border-[#E6D7C2] rounded-[10px] overflow-hidden p-2 sm:p-2.5 shadow-[0_2px_8px_rgba(36,18,8,0.05)] hover:shadow-[0_10px_24px_rgba(36,18,8,0.12)] transition-shadow min-w-0"
+      >
+        <button
+          type="button"
+          onClick={() => navigate('product', { productId: item.product.id })}
+          className="flex flex-col items-center text-center w-full cursor-pointer min-w-0"
+          aria-label={localizedName}
+        >
+          <div className="w-full aspect-[4/3] overflow-hidden rounded-[8px] bg-[#FAF4EA] border border-[#EFE3D2]/80 mb-2">
+            <ShowcasePackshot
+              packKey={item.packKey}
+              alt={localizedName}
+              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+
+          <h3
+            dir="ltr"
+            className="text-[13px] sm:text-[14px] font-extrabold text-[#241208] leading-tight line-clamp-1 w-full"
+          >
+            {item.displayLine1}
+          </h3>
+          <p className="text-[12px] sm:text-[13px] font-medium text-[#4A2F1D] leading-tight line-clamp-1 w-full mt-0.5">
+            {line2}
+          </p>
+
+          <p className="mt-1.5 text-[16px] sm:text-[18px] font-extrabold text-[#1E0F06] leading-none tabular-nums">
+            {primaryPrice}
+          </p>
+          <p className="mt-1 text-[11px] sm:text-[11.5px] text-[#6E5442] leading-tight tabular-nums">
+            {secondaryPrice}
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleAdd(item)}
+          data-testid={`add-to-cart-${item.packKey}`}
+          className={`mt-2.5 w-full inline-flex items-center justify-center gap-1.5 rounded-[7px] py-2 px-2 text-[12px] sm:text-[12.5px] font-bold text-white shadow-sm transition-colors cursor-pointer ${
+            isAdded
+              ? 'bg-[#1A8A36] hover:bg-[#15722C]'
+              : 'bg-gradient-to-b from-[#7E4D28] to-[#562F14] hover:from-[#6A3E1E] hover:to-[#44240F]'
+          }`}
+        >
+          <ShoppingCart className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate">{isAdded ? dict.refAdded : dict.addToCart}</span>
+        </button>
+      </article>
+    );
   };
 
   return (
-    <div>
-      {/* ==================================================================== */}
-      {/* EDITORIAL LIGHT HERO, SHOWCASE PANELS & BRANDS DIRECTORY             */}
-      {/* ==================================================================== */}
-      <div className="bg-[#FFFFFF] text-[#18181B]">
-        {/* 1. HERO SECTION + SEARCH BAR + 4 ACTION BUTTONS */}
-        <section className="relative overflow-hidden border-b border-[#E6E0D6] bg-white">
-          {/* Background Composition with Clean Light Scrim Overlay */}
-          <img
-            src="/assets/images/hero_center_caffe_clean.jpg"
-            alt={dict.heroAlt}
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-90"
-          />
-          <div className="absolute inset-0 bg-white/80 sm:bg-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-white via-white/95 via-[48%] to-white/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white/85 via-transparent to-white/40" />
+    <div className="bg-[#F7EFE3] text-[#241208] w-full overflow-x-clip">
+      {/* 1. PREMIUM 3D HERO BANNER */}
+      <section
+        aria-label={dict.heroTitle}
+        className="relative w-full h-[340px] sm:h-[385px] lg:h-[420px] bg-[#1E0E05] overflow-hidden border-b border-[#4A2B16]"
+      >
+        <img
+          src="/src/assets/images/hero_3d_center_caffe_1798545586375.jpg"
+          alt={dict.heroSubtitle}
+          className="absolute inset-0 w-full h-full object-cover object-[center_58%] select-none pointer-events-none"
+        />
 
-          {/* Ambient Flowing Gold Ribbon Curve */}
-          <svg
-            viewBox="0 0 1440 160"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-0 inset-x-0 w-full h-24 opacity-35"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,120 C360,40 740,150 1440,55"
-              fill="none"
-              stroke="url(#heroGoldFlow)"
-              strokeWidth="2.5"
-            />
-            <defs>
-              <linearGradient id="heroGoldFlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#9A6B2F" stopOpacity="0.15" />
-                <stop offset="45%" stopColor="#C9A46A" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#9A6B2F" stopOpacity="0.2" />
-              </linearGradient>
-            </defs>
-          </svg>
+        {/* Seamless dark-espresso gradient on the start side so white/gold display typography is crystal clear */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 ${
+            locale === 'ar'
+              ? 'bg-gradient-to-l from-[#140802]/92 via-[#1A0B04]/68 via-[48%] to-[#140802]/15'
+              : 'bg-gradient-to-r from-[#140802]/92 via-[#1A0B04]/68 via-[48%] to-[#140802]/15'
+          }`}
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#160903]/45 via-transparent to-[#160903]/55"
+        />
 
-          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 lg:pt-14 lg:pb-12">
-            <div className="max-w-3xl space-y-4">
-              <div>
-                <p className="font-display text-xl sm:text-3xl font-semibold tracking-[0.04em] text-[#52525B] uppercase">
-                  {dict.heroEyebrow}
-                </p>
-                <h1 className="mt-1 font-display text-4xl sm:text-6xl lg:text-[62px] font-bold leading-[1.02] tracking-tight text-[#1F1A17]">
-                  {dict.heroMainHeadline}
-                </h1>
-                <div className="mt-2 inline-block">
-                  <p className="font-display italic text-xl sm:text-3xl font-medium text-[#9A6B2F]">
-                    {dict.heroItalicSlogan}
-                  </p>
-                  <svg viewBox="0 0 360 12" className="w-64 sm:w-80 h-2.5 mt-0.5" aria-hidden="true">
-                    <path
-                      d="M2 7 Q160 1 356 8"
-                      fill="none"
-                      stroke="#9A6B2F"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
-              </div>
+        <div className="relative max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex flex-col justify-center">
+          <div className="max-w-[620px] text-start">
+            <h1 className="font-display font-bold uppercase tracking-[0.02em] leading-[0.98] drop-shadow-[0_4px_14px_rgba(0,0,0,0.75)]">
+              <span className="block text-[32px] sm:text-[42px] lg:text-[48px] text-white">
+                {dict.refHeroTop}
+              </span>
+              <span className="block text-[26px] sm:text-[34px] lg:text-[40px] text-[#F9EEDB] mt-0.5">
+                {dict.refHeroMid}
+              </span>
+              <span
+                className={`block bg-gradient-to-b from-[#FFE59B] via-[#EAB94F] to-[#B6781E] bg-clip-text text-transparent mt-0.5 ${
+                  locale === 'ja' || locale === 'zh'
+                    ? 'text-[42px] sm:text-[54px] lg:text-[62px] leading-[1.08] whitespace-nowrap'
+                    : 'text-[54px] sm:text-[72px] lg:text-[86px] leading-[0.92]'
+                }`}
+              >
+                {dict.refHeroGold}
+              </span>
+            </h1>
 
-              <p className="text-sm sm:text-[15px] text-[#52525B] max-w-xl leading-relaxed">
-                {dict.heroDescription}
-              </p>
+            <p className="mt-3 text-[13px] sm:text-[15px] text-[#F5E6D0] leading-relaxed max-w-[440px] drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
+              {dict.refHeroSubtitle}
+            </p>
 
-              {/* Search Bar directly below hero description */}
-              <div className="pt-2 max-w-3xl">
-                <SmartSearchBar variant="luxury-hero" />
-              </div>
-            </div>
-
-            {/* Four Action Buttons */}
-            <div className="mt-4 pt-2 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-nowrap gap-3 max-w-5xl">
+            <div className="mt-5">
               <button
                 type="button"
-                onClick={() =>
-                  navigate('catalog', {
-                    filters: { wholesaleOnly: false, category: 'ALL', brand: 'ALL', originCountry: 'ALL' },
-                  })
-                }
-                className="inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white/95 border border-[#E6E0D6] hover:border-[#9A6B2F] hover:bg-[#F8F7F4] text-xs font-semibold text-[#18181B] transition-colors shadow-sm whitespace-nowrap"
+                onClick={() => navigate('catalog')}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#F5D275] to-[#D1932C] hover:from-[#FADE8C] hover:to-[#BF8322] text-[#241208] font-extrabold text-[14px] sm:text-[15px] px-7 py-2.5 shadow-[0_8px_22px_rgba(0,0,0,0.45)] border border-[#FFE8A8]/70 transition-transform hover:-translate-y-0.5 cursor-pointer"
               >
-                <span className="inline-flex items-center gap-2">
-                  <Coffee className="w-4 h-4 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                  <span>{dict.heroBtnCoffeeWorld}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0 rtl:rotate-180" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  navigate('beverage-directory', {
-                    beverageFilters: { industry: 'ALL', category: 'ALL', region: 'ALL', country: 'ALL', companyName: 'ALL', query: '' },
-                    beverageViewMode: 'grid',
-                  })
-                }
-                className="inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white/95 border border-[#E6E0D6] hover:border-[#9A6B2F] hover:bg-[#F8F7F4] text-xs font-semibold text-[#18181B] transition-colors shadow-sm whitespace-nowrap"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <CupSoda className="w-4 h-4 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                  <span>{dict.heroBtnBeverages}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0 rtl:rotate-180" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  navigate('beverage-directory', {
-                    beverageFilters: { industry: 'ALL', category: 'ALL' },
-                    beverageViewMode: 'grid',
-                  })
-                }
-                className="inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white/95 border border-[#E6E0D6] hover:border-[#9A6B2F] hover:bg-[#F8F7F4] text-xs font-semibold text-[#18181B] transition-colors shadow-sm whitespace-nowrap"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Factory className="w-4 h-4 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                  <span>{dict.heroBtnManufacturers}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0 rtl:rotate-180" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigate('catalog', { filters: { wholesaleOnly: true } })}
-                className="inline-flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-white/95 border border-[#E6E0D6] hover:border-[#9A6B2F] hover:bg-[#F8F7F4] text-xs font-semibold text-[#18181B] transition-colors shadow-sm whitespace-nowrap"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Handshake className="w-4 h-4 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                  <span>{dict.heroBtnWholesale}</span>
-                </span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0 rtl:rotate-180" aria-hidden="true" />
+                <span>{dict.refExploreCollection}</span>
+                <ArrowRight className={`w-4 h-4 stroke-[2.5] ${locale === 'ar' ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 2. TWO LARGE INDUSTRY PANELS */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-            {/* LEFT PANEL – COFFEE WORLD */}
-            <div className="relative rounded-xl overflow-hidden border border-[#E6E0D6] bg-[#F8F7F4] min-h-[340px] p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-              <img
-                src="/src/assets/images/panel_coffee_world_1797594795967.jpg"
-                alt={dict.coffeePanelAlt}
-                referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover object-right rtl:scale-x-[-1]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-white from-[42%] via-[#F8F7F4]/95 via-[62%] to-[#F8F7F4]/15" />
-
-              <div className="relative z-10 max-w-sm space-y-4">
-                <div>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-wide text-[#1F1A17]">
-                    {dict.coffeePanelTitle}
-                  </h2>
-                  <p className="font-display italic text-xl sm:text-2xl text-[#9A6B2F]">
-                    {dict.coffeePanelSubtitle}
-                  </p>
-                </div>
-
-                <ul className="space-y-2.5 text-sm text-[#18181B]">
-                  {[
-                    {
-                      label: dict.coffeeBulletBeans,
-                      action: () => navigate('catalog', { filters: { category: 'Coffee Beans' } }),
-                    },
-                    {
-                      label: dict.coffeeBulletMachines,
-                      action: () => navigate('catalog', { filters: { category: 'Coffee Machines' } }),
-                    },
-                    {
-                      label: dict.coffeeBulletAccessories,
-                      action: () => navigate('catalog', { filters: { category: 'Coffee Accessories' } }),
-                    },
-                    {
-                      label: dict.coffeeBulletSpecialty,
-                      action: () =>
-                        navigate('catalog', {
-                          filters: { category: 'Coffee Beans', subcategory: 'Specialty Coffee' },
-                        }),
-                    },
-                  ].map((item) => (
-                    <li key={item.label}>
-                      <button
-                        type="button"
-                        onClick={item.action}
-                        className="inline-flex items-center gap-2.5 text-start font-medium hover:text-[#9A6B2F] transition-colors"
-                      >
-                        <CheckCircle2
-                          className="w-4 h-4 text-[#9A6B2F] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{item.label}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="relative z-10 pt-5">
-                <button
-                  type="button"
-                  onClick={() => navigate('catalog')}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#9A6B2F] hover:bg-[#825824] text-white font-semibold text-sm shadow-sm transition-transform hover:-translate-y-0.5"
-                >
-                  <span>{dict.exploreCoffeeCta}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            {/* RIGHT PANEL – GLOBAL BEVERAGE INDUSTRY (100% Non-Alcoholic) */}
-            <div className="relative rounded-xl overflow-hidden border border-[#E6E0D6] bg-[#F8F7F4] min-h-[340px] p-6 sm:p-8 flex flex-col justify-between shadow-sm">
-              <div dir="ltr" className="absolute right-0 rtl:right-auto rtl:left-0 top-0 bottom-0 w-[56%] overflow-hidden pointer-events-none">
-                <img
-                  src="/assets/images/panel_specialty_drinks_bar.jpg"
-                  alt={dict.beveragePanelAlt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-white from-[50%] via-[#F8F7F4]/95 via-[72%] to-[#F8F7F4]/15" />
-
-              <div className="relative z-10 max-w-sm space-y-4">
-                <div>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold leading-[1.05] tracking-wide text-[#1F1A17]">
-                    {dict.beveragePanelLine1}{' '}
-                    <br />
-                    {dict.beveragePanelLine2}
-                  </h2>
-                  <p className="mt-1 font-display italic text-xl sm:text-2xl text-[#9A6B2F]">
-                    {dict.beveragePanelSubtitle}
-                  </p>
-                </div>
-
-                <ul className="space-y-2.5 text-sm text-[#18181B]">
-                  {[
-                    {
-                      label: dict.beverageBulletSpecialtyTea,
-                      action: () =>
-                        navigate('beverage-directory', {
-                          beverageFilters: { industry: 'specialty_tea_cafe', category: 'ALL' },
-                          beverageViewMode: 'grid',
-                        }),
-                    },
-                    {
-                      label: dict.beverageBulletSoftDrinks,
-                      action: () =>
-                        navigate('beverage-directory', {
-                          beverageFilters: { industry: 'non_alcoholic', category: 'Soft drinks' },
-                          beverageViewMode: 'grid',
-                        }),
-                    },
-                    {
-                      label: dict.beverageBulletWaterTea,
-                      action: () =>
-                        navigate('beverage-directory', {
-                          beverageFilters: { industry: 'non_alcoholic', category: 'Mineral water' },
-                          beverageViewMode: 'grid',
-                        }),
-                    },
-                    {
-                      label: dict.beverageBulletEnergy,
-                      action: () =>
-                        navigate('beverage-directory', {
-                          beverageFilters: { industry: 'non_alcoholic', category: 'Energy drinks' },
-                          beverageViewMode: 'grid',
-                        }),
-                    },
-                  ].map((item) => (
-                    <li key={item.label}>
-                      <button
-                        type="button"
-                        onClick={item.action}
-                        className="inline-flex items-center gap-2.5 text-start font-medium hover:text-[#9A6B2F] transition-colors"
-                      >
-                        <CheckCircle2
-                          className="w-4 h-4 text-[#9A6B2F] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{item.label}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="relative z-10 pt-5 space-y-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate('beverage-directory', {
-                      beverageFilters: { industry: 'ALL', category: 'ALL' },
-                      beverageViewMode: 'grid',
-                    })
-                  }
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#9A6B2F] hover:bg-[#825824] text-white font-semibold text-sm shadow-sm transition-transform hover:-translate-y-0.5"
-                >
-                  <span>{dict.exploreBeveragesCta}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
-                </button>
-                <p className="text-[11px] text-[#52525B] max-w-xs leading-snug">
-                  {dict.beverageDisclaimer}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. WORLD LEADING BRANDS STRIP */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#E6E0D6] to-[#E6E0D6]" />
-            <h2 className="font-display text-lg sm:text-xl font-bold tracking-[0.14em] text-[#1F1A17] uppercase whitespace-nowrap">
-              {dict.worldLeadingBrands}
-            </h2>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#E6E0D6] to-[#E6E0D6]" />
-          </div>
-
-          <div className="flex overflow-x-auto lg:grid lg:grid-cols-10 gap-2.5 pb-2 lg:pb-0">
-            {WORLD_LEADING_BRAND_TILES.map((tile) => (
-              <button
-                key={tile.id}
-                type="button"
-                aria-label={`${tile.name} — ${dict.openBrandProfileSuffix}`}
-                onClick={() => {
-                  if (tile.directoryCompanyId) {
-                    navigate('beverage-directory', {
-                      selectedCompanyId: tile.directoryCompanyId,
-                      beverageViewMode: 'grid',
-                    });
-                  } else if (tile.coffeeCatalogBrand) {
-                    navigate('catalog', { filters: { brand: tile.coffeeCatalogBrand } });
-                  }
-                }}
-                className="min-w-[116px] lg:min-w-0 h-14 bg-white hover:bg-[#F8F7F4] rounded-lg px-2.5 flex items-center justify-center border border-[#E5E7EB] hover:border-[#9A6B2F] transition-all hover:-translate-y-0.5 shadow-xs shrink-0"
-              >
-                {tile.renderMark()}
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* 4. THREE DIRECTORY CARDS */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-            {/* CARD 1 – GLOBAL MANUFACTURERS DIRECTORY */}
-            <div className="relative rounded-xl overflow-hidden border border-[#E6E0D6] bg-white min-h-[225px] p-5 sm:p-6 flex flex-col justify-between shadow-sm">
-              <img
-                src="/src/assets/images/card_global_manufacturers_1797594796596.jpg"
-                alt={dict.card1Alt}
-                referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover object-left rtl:scale-x-[-1]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-white/10 via-white/95 via-44% to-white" />
-
-              <div className="relative z-10 ms-auto max-w-[235px] space-y-2.5">
-                <div>
-                  <h3 className="font-display text-lg font-bold tracking-wide text-[#1F1A17] leading-tight">
-                    {dict.card1Title}
-                  </h3>
-                  <p className="text-xs italic text-[#9A6B2F] mt-0.5 font-medium">
-                    {dict.card1Subtitle}
-                  </p>
-                </div>
-
-                <ul className="space-y-1.5 text-xs text-[#52525B]">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card1Bullet1}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card1Bullet2}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card1Bullet3}</span>
-                  </li>
-                </ul>
-
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      navigate('beverage-directory', {
-                        beverageFilters: { industry: 'ALL', category: 'ALL' },
-                        beverageViewMode: 'grid',
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#9A6B2F] hover:bg-[#825824] text-white font-semibold text-xs shadow-sm transition-colors"
-                  >
-                    <span>{dict.card1Cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* CARD 2 – B2B TRADE CENTER */}
-            <div className="relative rounded-xl overflow-hidden border border-[#E6E0D6] bg-white min-h-[225px] p-5 sm:p-6 flex flex-col justify-between shadow-sm">
-              <img
-                src="/src/assets/images/card_b2b_trade_center_1797594798128.jpg"
-                alt={dict.card2Alt}
-                referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover object-left rtl:scale-x-[-1]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-white/10 via-white/95 via-44% to-white" />
-
-              <div className="relative z-10 ms-auto max-w-[235px] space-y-2.5">
-                <div>
-                  <h3 className="font-display text-lg font-bold tracking-wide text-[#1F1A17] leading-tight">
-                    {dict.card2Title}
-                  </h3>
-                  <p className="text-xs italic text-[#9A6B2F] mt-0.5 font-medium">
-                    {dict.card2Subtitle}
-                  </p>
-                </div>
-
-                <ul className="space-y-1.5 text-xs text-[#52525B]">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card2Bullet1}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card2Bullet2}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card2Bullet3}</span>
-                  </li>
-                </ul>
-
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() => navigate('catalog', { filters: { wholesaleOnly: true } })}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#9A6B2F] hover:bg-[#825824] text-white font-semibold text-xs shadow-sm transition-colors"
-                  >
-                    <span>{dict.card2Cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* CARD 3 – COUNTRY DIRECTORY */}
-            <div className="relative rounded-xl overflow-hidden border border-[#E6E0D6] bg-white min-h-[225px] p-5 sm:p-6 flex flex-col justify-between shadow-sm">
-              {/* Strictly crop left golden map half so zero right baked-in text shows */}
-              <div dir="ltr" className="absolute left-0 rtl:left-auto rtl:right-0 top-0 bottom-0 w-[50%] overflow-hidden pointer-events-none">
-                <img
-                  src="/src/assets/images/card_country_directory_1797594797515.jpg"
-                  alt={dict.card3Alt}
-                  referrerPolicy="no-referrer"
-                  className="w-[185%] max-w-none h-full object-cover object-left"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-r rtl:bg-gradient-to-l from-transparent from-[26%] via-white/95 via-[46%] to-white to-[62%]" />
-
-              <div className="relative z-10 ms-auto max-w-[235px] space-y-2.5">
-                <div>
-                  <h3 className="font-display text-lg font-bold tracking-wide text-[#1F1A17] leading-tight">
-                    {dict.card3Title}
-                  </h3>
-                  <p className="text-xs italic text-[#9A6B2F] mt-0.5 font-medium">
-                    {dict.card3Subtitle}
-                  </p>
-                </div>
-
-                <ul className="space-y-1.5 text-xs text-[#52525B]">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card3Bullet1}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card3Bullet2}</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-                    <span>{dict.card3Bullet3}</span>
-                  </li>
-                </ul>
-
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      navigate('beverage-directory', {
-                        beverageFilters: { industry: 'ALL', category: 'ALL', region: 'ALL', country: 'ALL' },
-                        beverageViewMode: 'regions',
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#9A6B2F] hover:bg-[#825824] text-white font-semibold text-xs shadow-sm transition-colors"
-                  >
-                    <span>{dict.card3Cta}</span>
-                    <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. BOTTOM BENEFITS BAR */}
-        <section className="bg-[#F8F7F4] border-y border-[#E6E0D6]">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse divide-[#E6E0D6]">
-            <div className="flex items-center justify-center gap-3 py-2 px-3">
-              <ShieldCheck className="w-7 h-7 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-              <div className="text-xs leading-tight">
-                <p className="font-bold text-[#18181B]">{dict.benefit1Title}</p>
-                <p className="text-[#52525B]">{dict.benefit1Sub}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 py-2 px-3">
-              <Globe className="w-7 h-7 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-              <div className="text-xs leading-tight">
-                <p className="font-bold text-[#18181B]">{dict.benefit2Title}</p>
-                <p className="text-[#52525B]">{dict.benefit2Sub}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 py-2 px-3">
-              <Zap className="w-7 h-7 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-              <div className="text-xs leading-tight">
-                <p className="font-bold text-[#18181B]">{dict.benefit3Title}</p>
-                <p className="text-[#52525B]">{dict.benefit3Sub}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 py-2 px-3">
-              <MonitorSmartphone className="w-7 h-7 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-              <div className="text-xs leading-tight">
-                <p className="font-bold text-[#18181B]">{dict.benefit4Title}</p>
-                <p className="text-[#52525B]">{dict.benefit4Sub}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-center gap-3 py-2 px-3 sm:col-span-2 lg:col-span-1">
-              <Star className="w-7 h-7 text-[#9A6B2F] shrink-0" aria-hidden="true" />
-              <div className="text-xs leading-tight">
-                <p className="font-bold text-[#18181B]">{dict.benefit5Title}</p>
-                <p className="text-[#52525B]">{dict.benefit5Sub}</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* ==================================================================== */}
-      {/* PRESERVED COFFEE STOREFRONT, CATEGORIES, WHATSAPP ORDERING & ORIGINS */}
-      {/* ==================================================================== */}
-      <div className="space-y-16 py-14 bg-[#FFFFFF] text-[#18181B]">
-        {/* Best-Selling Coffee & Equipment (All products keep WhatsApp +212 714 640 107) */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9A6B2F]">
-                {dict.commerceEyebrow}
-              </p>
-              <h2 className="mt-1 font-display text-3xl font-semibold text-[#1F1A17]">
-                {activeTab === 'best' && dict.bestSelling}
-                {activeTab === 'machines' && dict.proMachines}
-                {activeTab === 'accessories' && dict.baristaAccessories}
-                {activeTab === 'arrivals' && dict.newArrivals}
-                {activeTab === 'offers' && dict.specialOffers}
+      {/* 2. BEST-SELLING PRODUCTS (4× 3D Studio Cards) */}
+      <section
+        aria-label={dict.refBestSelling}
+        className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 pt-4 sm:pt-5"
+      >
+        <div className="bg-[#FFFBF5] border border-[#E5D6C0] rounded-[12px] p-3 sm:p-4 shadow-[0_2px_10px_rgba(36,18,8,0.05)]">
+          <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#EFE3D2]">
+            <div className="flex items-center gap-2 min-w-0">
+              <Star className="w-5 h-5 text-[#E5A324] fill-[#E5A324] shrink-0" aria-hidden="true" />
+              <h2 className="font-sans font-extrabold text-[17px] sm:text-[20px] text-[#241208] truncate">
+                {dict.refBestSelling}
               </h2>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label={dict.curatedCollectionsAria}
-              className="flex flex-wrap items-center gap-1 p-1 bg-[#F8F7F4] border border-[#E6E0D6] rounded-lg"
-            >
-              {[
-                { id: 'best', label: dict.tabBestSellers },
-                { id: 'machines', label: dict.tabProMachines },
-                { id: 'accessories', label: dict.tabGrindersTools },
-                { id: 'arrivals', label: dict.tabNewArrivals },
-                { id: 'offers', label: dict.tabSpecialOffers },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  role="tab"
-                  aria-selected={activeTab === tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id as ShowcaseTab)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                    activeTab === tab.id
-                      ? 'bg-white text-[#18181B] shadow-xs border border-[#E6E0D6]'
-                      : 'text-[#52525B] hover:text-[#18181B]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {showcasedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-
-          <div className="mt-10">
-            <SpecialtyCoffeeShowcase compact />
-          </div>
-        </section>
-
-        {/* All 12 A-L Coffee Categories */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <h2 className="font-display text-3xl font-semibold text-[#1F1A17]">
-                {dict.featuredCategories}
-              </h2>
-              <p className="mt-1 text-sm text-[#52525B]">
-                {dict.categoriesSubtitle}
-              </p>
             </div>
             <button
               type="button"
-              onClick={() => navigate('catalog')}
-              className="text-sm font-semibold text-[#9A6B2F] hover:text-[#18181B] inline-flex items-center gap-1 whitespace-nowrap"
+              onClick={() => navigate('catalog', { filters: { sortBy: 'featured' } })}
+              className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#3D2516] hover:text-[#B47B2B] shrink-0 whitespace-nowrap cursor-pointer"
             >
-              <span>{dict.viewFullCatalog}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
+              <span>{dict.refViewAll}</span>
+              <ArrowRight className={`w-3.5 h-3.5 ${locale === 'ar' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {PRODUCT_CATEGORIES.map((cat) => {
-              const catName = translateCategoryName(cat.name, locale);
-              const catDesc = translateCategoryDescription(cat.name, cat.description, locale);
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            {BEST_SELLER_SHOWCASE_ITEMS.map(renderShowcaseCard)}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. NEW ARRIVALS (4× 3D Studio Cards) */}
+      <section
+        aria-label={dict.refNewArrivals}
+        className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 pt-3.5 sm:pt-4"
+      >
+        <div className="bg-[#FFFBF5] border border-[#E5D6C0] rounded-[12px] p-3 sm:p-4 shadow-[0_2px_10px_rgba(36,18,8,0.05)]">
+          <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#EFE3D2]">
+            <div className="flex items-center gap-2 min-w-0">
+              <Gem className="w-5 h-5 text-[#D89328] fill-[#F5CA68] shrink-0" aria-hidden="true" />
+              <h2 className="font-sans font-extrabold text-[17px] sm:text-[20px] text-[#241208] truncate">
+                {dict.refNewArrivals}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('catalog', { filters: { sortBy: 'newest' } })}
+              className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#3D2516] hover:text-[#B47B2B] shrink-0 whitespace-nowrap cursor-pointer"
+            >
+              <span>{dict.refViewAll}</span>
+              <ArrowRight className={`w-3.5 h-3.5 ${locale === 'ar' ? 'rotate-180' : ''}`} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            {NEW_ARRIVALS_SHOWCASE_ITEMS.map(renderShowcaseCard)}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. COFFEE CATEGORIES (3×2 Wide Photorealistic 3D Category Banners) */}
+      <section
+        aria-label={dict.refCoffeeCategories}
+        className="max-w-[1440px] mx-auto px-3 sm:px-5 lg:px-6 py-3.5 sm:py-4"
+      >
+        <div className="bg-[#FFFBF5] border border-[#E5D6C0] rounded-[12px] p-3 sm:p-4 shadow-[0_2px_10px_rgba(36,18,8,0.05)]">
+          <div className="flex items-center gap-2 pb-2.5 mb-3 border-b border-[#EFE3D2]">
+            <CoffeeBeanMark className="w-5 h-5 shrink-0" />
+            <h2 className="font-sans font-extrabold text-[17px] sm:text-[20px] text-[#241208] truncate">
+              {dict.refCoffeeCategories}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
+            {COFFEE_CATEGORY_TILES.map((cat) => {
+              const localizedLabel = categoryLabels[cat.id] ?? cat.label;
               return (
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() =>
-                    navigate('catalog', { filters: { category: cat.name, subcategory: 'ALL' } })
-                  }
-                  className="group text-start bg-white border border-[#E5E7EB] rounded-xl p-4 hover:border-[#9A6B2F] transition-colors flex flex-col justify-between gap-3 shadow-2xs"
+                  onClick={() => navigate('catalog', { filters: { category: cat.categoryFilter } })}
+                  className="group relative h-[125px] sm:h-[142px] rounded-[10px] overflow-hidden border border-[#DECBAE] shadow-sm text-center cursor-pointer min-w-0"
                 >
-                  <div className="flex items-start gap-3">
-                    <img
-                      src={cat.imageUrl}
-                      alt={catName}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-14 h-14 rounded-lg object-cover bg-[#F8F7F4] shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-[11px] font-mono-tabular text-[#9A6B2F]">
-                        {cat.code} · {cat.subcategories.length} {dict.subcategoriesWord}
-                      </p>
-                      <h3 className="text-sm font-semibold text-[#18181B] group-hover:text-[#9A6B2F] transition-colors">
-                        {catName}
-                      </h3>
-                    </div>
-                  </div>
-                  <p className="text-xs text-[#52525B] line-clamp-2">
-                    {catDesc}
-                  </p>
+                  <img
+                    src={cat.imageUrl}
+                    alt={localizedLabel}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1A0C05]/88 via-[#1A0C05]/48 to-transparent"
+                  />
+                  <span className="absolute inset-x-0 bottom-2 px-3 font-sans font-extrabold text-[14px] sm:text-[15.5px] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] truncate">
+                    {localizedLabel}
+                  </span>
                 </button>
               );
             })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Wholesale & Partner Portals */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-6 items-stretch">
-          <div className="bg-[#F8F7F4] text-[#18181B] rounded-xl p-8 border border-[#E6E0D6] flex flex-col justify-between gap-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#9A6B2F]">
-                {dict.wholesaleMarketplace}
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-[#1F1A17]">
-                {dict.wholesaleHeadline}
-              </h2>
-              <p className="mt-3 text-sm text-[#52525B] leading-relaxed">
-                {dict.wholesaleDesc}
-              </p>
-            </div>
+      {/* 5. BOTTOM 3D COFFEE PLANTATION & CAPPUCCINO BANNER */}
+      <section
+        aria-label={dict.refPlantationHeadline}
+        className="relative w-full h-[180px] sm:h-[215px] lg:h-[235px] overflow-hidden bg-[#1D352B]"
+      >
+        <img
+          src="/src/assets/images/banner_3d_plantation_clean_1798545629020.jpg"
+          alt={dict.refPlantationHeadline}
+          className="absolute inset-0 w-full h-full object-cover object-[center_72%] select-none pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#0C1A13]/25 via-[#0C1A13]/52 to-[#0C1A13]/35"
+        />
 
-            <div className="grid sm:grid-cols-2 gap-4 text-xs text-[#52525B]">
-              <div className="flex items-start gap-2.5">
-                <PackageCheck className="w-4 h-4 text-[#9A6B2F] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{dict.wholesalePerk1}</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <Shield className="w-4 h-4 text-[#9A6B2F] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{dict.wholesalePerk2}</span>
-              </div>
-            </div>
-
-            <div>
-              <button
-                type="button"
-                onClick={() => navigate('catalog', { filters: { wholesaleOnly: true } })}
-                className="px-5 py-2.5 bg-[#9A6B2F] text-white font-semibold text-sm rounded-lg hover:bg-[#825824] transition-colors shadow-xs"
-              >
-                {dict.browseWholesaleCatalog}
-              </button>
-            </div>
-          </div>
-
-          <div className="bg-white border border-[#E5E7EB] rounded-xl p-8 flex flex-col justify-between gap-6 shadow-2xs">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#9A6B2F]">
-                {dict.manufacturersSuppliers}
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-[#1F1A17]">
-                {dict.sellSupplyHeadline}
-              </h2>
-              <p className="mt-3 text-sm text-[#52525B] leading-relaxed">
-                {dict.sellSupplyDesc}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('seller')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#18181B] text-white text-sm font-semibold rounded-lg hover:bg-[#27272A] transition-colors"
-              >
-                <Factory className="w-4 h-4" aria-hidden="true" />
-                <span>{dict.openSellerPortal}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('admin')}
-                className="px-5 py-2.5 border border-[#E5E7EB] text-[#18181B] text-sm font-semibold rounded-lg hover:bg-[#F8F7F4] transition-colors"
-              >
-                {dict.openAdminConsole}
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* International Coffee & Machine Brands (44 Brands) */}
-        <section className="bg-[#F8F7F4] border-y border-[#E6E0D6] py-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-              <div>
-                <h2 className="font-display text-3xl font-semibold text-[#1F1A17]">
-                  {dict.internationalBrands}
-                </h2>
-                <p className="mt-1 text-sm text-[#52525B]">
-                  {dict.brandsDirDesc}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate('brands')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-[#18181B] text-white rounded-lg hover:bg-[#27272A] transition-colors whitespace-nowrap"
-              >
-                <span>{dict.browseAllLabel} {INTERNATIONAL_BRANDS.length} {dict.brandsWord}</span>
-                <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-              {INTERNATIONAL_BRANDS.slice(0, 12).map((b) => {
-                const localizedBrand = translateBrand(b, locale);
-                return (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => navigate('catalog', { filters: { brand: b.name } })}
-                    className="bg-white border border-[#E5E7EB] rounded-lg p-3.5 text-start hover:border-[#9A6B2F] transition-colors shadow-2xs"
-                  >
-                    <p className="text-sm font-semibold text-[#18181B] truncate">
-                      {b.name}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-[#52525B] truncate">
-                      {b.segment === 'coffee' ? dict.coffeeRoasterLabel : dict.machineryLabel} ·{' '}
-                      {localizedBrand.headquarters.split(/[,،]/).pop()?.trim() || localizedBrand.headquarters}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Coffee Origins Around the World */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              <h2 className="font-display text-3xl font-semibold text-[#1F1A17]">
-                {dict.coffeeOrigins}
-              </h2>
-              <p className="mt-1 text-sm text-[#52525B]">
-                {dict.originsDesc}
-              </p>
-            </div>
+        <div className="relative max-w-[1440px] mx-auto h-full px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3.5 sm:gap-6 text-center sm:text-start">
+          <div className="hidden lg:block w-16 shrink-0" aria-hidden="true" />
+          <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-6 lg:pe-44">
+            <h2 className="font-display italic font-bold text-white text-[24px] sm:text-[32px] lg:text-[36px] leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+              {dict.refPlantationHeadline}
+            </h2>
             <button
               type="button"
-              onClick={() => navigate('origins')}
-              className="text-sm font-semibold text-[#9A6B2F] hover:text-[#18181B] inline-flex items-center gap-1"
+              onClick={() => navigate('catalog')}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#F5D275] to-[#D1932C] hover:from-[#FADE8C] hover:to-[#BF8322] text-[#241208] font-extrabold text-[13px] sm:text-[14px] px-6 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.45)] border border-[#FFE8A8]/70 transition-transform hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Globe2 className="w-4 h-4" aria-hidden="true" />
-              <span>{dict.exploreAllLabel} {ORIGIN_COUNTRIES.length} {dict.originsWord}</span>
+              <span>{dict.refExploreWorld}</span>
+              <ArrowRight className={`w-4 h-4 stroke-[2.5] ${locale === 'ar' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ORIGIN_COUNTRIES.slice(0, 6).map((origin) => {
-              const locOrigin = translateOrigin(origin, locale);
-              return (
-                <button
-                  key={origin.id}
-                  type="button"
-                  onClick={() => navigate('origins', { originName: origin.name })}
-                  className="group text-start bg-white border border-[#E5E7EB] rounded-xl overflow-hidden hover:border-[#9A6B2F] transition-colors flex flex-col shadow-2xs"
-                >
-                  <div className="aspect-[16/9] bg-[#F8F7F4] overflow-hidden">
-                    <img
-                      src={origin.imageUrl}
-                      alt={locOrigin.name}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-[11px] uppercase tracking-wider text-[#9A6B2F] font-semibold">
-                      {locOrigin.regionLabel} · <span dir="ltr">{origin.elevationMasl}</span>
-                    </p>
-                    <h3 className="mt-1 text-lg font-semibold text-[#18181B]">
-                      {locOrigin.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-[#52525B] line-clamp-2">
-                      {origin.famousRegions.join(' · ')}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
-        {recentlyViewed.length > 0 && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-semibold text-[#1F1A17] mb-4">
-              {dict.recentlyViewed}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {recentlyViewed.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Industry Briefings & Coffee Guides Link + Direct Trade Contact */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8 min-w-0 space-y-5">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-display text-3xl font-semibold text-[#1F1A17]">
-                {dict.industryNews}
-              </h2>
-              <a
-                href="/blog"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('blog', { blogSlug: null });
-                }}
-                className="text-sm font-semibold text-[#9A6B2F] hover:text-[#18181B] inline-flex items-center gap-1 whitespace-nowrap"
-              >
-                <span>{dict.blogTitle}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
-              </a>
-            </div>
-            <div className="grid sm:grid-cols-3 gap-5">
-              {newsArticles.map((article) => {
-                const locArticle = translateNewsArticle(article, locale);
-                return (
-                  <article
-                    key={article.id}
-                    className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden flex flex-col shadow-2xs"
-                  >
-                    <img
-                      src={article.imageUrl}
-                      alt={locArticle.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="aspect-[16/10] w-full object-cover bg-[#F8F7F4]"
-                    />
-                    <div className="p-4 flex-1 flex flex-col justify-between">
-                      <div>
-                        <p className="text-[11px] text-[#52525B]">
-                          {locArticle.category} · {locArticle.date}
-                        </p>
-                        <h3 className="mt-1.5 text-sm font-semibold text-[#18181B] leading-snug">
-                          {locArticle.title}
-                        </h3>
-                        <p className="mt-2 text-xs text-[#52525B] line-clamp-3">
-                          {locArticle.excerpt}
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            {/* Quick Links to 5 Original Coffee Guides */}
-            <nav
-              aria-label={dict.blogEyebrow}
-              className="bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-5 space-y-3 shadow-2xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#9A6B2F]">
-                  {dict.blogEyebrow}
-                </p>
-                <a
-                  href="/blog"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate('blog', { blogSlug: null });
-                  }}
-                  className="text-xs font-semibold text-[#9A6B2F] hover:underline"
-                >
-                  {dict.blogAllTopics} (5)
-                </a>
+      {/* 6. DARK ESPRESSO TRUST & SERVICE BAR */}
+      <section
+        aria-label={dict.refTrustGlobalTitle}
+        className="w-full bg-gradient-to-r from-[#261308] via-[#3E2110] to-[#261308] border-y border-[#5A361C] text-white"
+      >
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#D49D45]/45 rtl:lg:divide-x-reverse">
+            <div className="flex items-center justify-start lg:justify-center gap-3.5 py-2.5 lg:py-1 px-2 lg:px-5">
+              <Globe className="w-9 h-9 text-[#E5B65A] stroke-[1.6] shrink-0" aria-hidden="true" />
+              <div className="leading-tight">
+                <p className="text-[13.5px] font-bold text-white">{dict.refTrustGlobalTitle}</p>
+                <p className="text-[12px] text-[#E6D6BF]">{dict.refTrustGlobalSub}</p>
               </div>
-              <div className="grid sm:grid-cols-2 gap-2.5 min-w-0">
-                {COFFEE_BLOG_ARTICLES.map((guide) => {
-                  const locGuide = translateBlogArticle(guide, locale);
-                  return (
-                    <a
-                      key={guide.slug}
-                      href={`/blog/${guide.slug}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigate('blog', { blogSlug: guide.slug });
-                      }}
-                      className="group min-w-0 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] hover:border-[#9A6B2F] transition-colors"
-                    >
-                      <span className="text-xs font-medium text-[#18181B] group-hover:text-[#9A6B2F] truncate min-w-0">
-                        {locGuide.title}
-                      </span>
-                      <ChevronRight className="w-3.5 h-3.5 text-[#9A6B2F] shrink-0 rtl:rotate-180" aria-hidden="true" />
-                    </a>
-                  );
-                })}
+            </div>
+
+            <div className="flex items-center justify-start lg:justify-center gap-3.5 py-2.5 lg:py-1 px-2 lg:px-5">
+              <ShieldCheck className="w-9 h-9 text-[#E5B65A] stroke-[1.6] shrink-0" aria-hidden="true" />
+              <div className="leading-tight">
+                <p className="text-[13.5px] font-bold text-white">{dict.refTrustSecureTitle}</p>
+                <p className="text-[12px] text-[#E6D6BF]">{dict.refTrustSecureSub}</p>
               </div>
-            </nav>
-          </div>
-
-          <div className="lg:col-span-4 min-w-0 bg-[#F8F7F4] border border-[#E6E0D6] rounded-xl p-6 flex flex-col justify-between gap-5">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#9A6B2F]">
-                {dict.directTradeEyebrow}
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-[#1F1A17]">
-                {dict.newsletterTitle}
-              </h2>
-              <p className="mt-2 text-xs text-[#52525B] leading-relaxed">
-                {dict.newsletterDesc}
-              </p>
             </div>
 
-            <div className="space-y-2 text-xs border-y border-[#E6E0D6] py-3">
-              <a
-                href="mailto:mohamedelgoumi60@gmail.com"
-                className="flex items-center gap-2 text-[#18181B] hover:text-[#9A6B2F]"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#9A6B2F]" aria-hidden="true" />
-                <span dir="ltr">mohamedelgoumi60@gmail.com</span>
-              </a>
-              <a
-                href="tel:+212714640107"
-                className="flex items-center gap-2 text-[#18181B] hover:text-[#9A6B2F] font-mono-tabular"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#9A6B2F]" aria-hidden="true" />
-                <span dir="ltr">+212714640107</span>
-              </a>
-              <a
-                href="https://wa.me/212714640107"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-[#15803D] font-semibold"
-              >
-                <WhatsAppIcon className="w-3.5 h-3.5" />
-                <span>
-                  {dict.whatsappColonPrefix}{' '}
-                  <span dir="ltr">+212 714 640 107</span>
-                </span>
-              </a>
+            <div className="flex items-center justify-start lg:justify-center gap-3.5 py-2.5 lg:py-1 px-2 lg:px-5">
+              <Truck className="w-9 h-9 text-[#E5B65A] stroke-[1.6] shrink-0" aria-hidden="true" />
+              <div className="leading-tight">
+                <p className="text-[13.5px] font-bold text-white">{dict.refTrustFastTitle}</p>
+                <p className="text-[12px] text-[#E6D6BF]">{dict.refTrustFastSub}</p>
+              </div>
             </div>
 
-            <form onSubmit={handleNewsletterSubmit} className="space-y-3">
-              <label
-                htmlFor="newsletter-email"
-                className="block text-xs font-medium text-[#18181B]"
-              >
-                {dict.emailLabel}
-              </label>
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                value={newsletterEmail}
-                onChange={(e) => setNewsletterEmail(e.target.value)}
-                placeholder={dict.emailPlaceholder}
-                className="w-full px-3.5 py-2.5 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#18181B] focus:border-[#9A6B2F] focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="w-full py-2.5 bg-[#18181B] text-white text-sm font-semibold rounded-lg hover:bg-[#27272A] transition-colors"
-              >
-                {dict.subscribeBtn}
-              </button>
-              {newsletterSaved && (
-                <p className="flex items-center gap-1.5 text-xs text-[#15803D] font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{dict.newsletterSubscribed}</span>
-                </p>
-              )}
-            </form>
+            <div className="flex items-center justify-start lg:justify-center gap-3.5 py-2.5 lg:py-1 px-2 lg:px-5">
+              <Headphones className="w-9 h-9 text-[#E5B65A] stroke-[1.6] shrink-0" aria-hidden="true" />
+              <div className="leading-tight">
+                <p className="text-[13.5px] font-bold text-white">{dict.refTrustSupportTitle}</p>
+                <p className="text-[12px] text-[#E6D6BF]">{dict.refTrustSupportSub}</p>
+              </div>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 };

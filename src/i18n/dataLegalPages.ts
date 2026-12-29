@@ -1,4 +1,4 @@
-import { Locale } from '../types/marketplace';
+import { CoreLocale, Locale } from '../types/marketplace';
 
 export type LegalPageKey = 'about' | 'privacy-policy' | 'terms' | 'disclaimer';
 
@@ -17,7 +17,10 @@ export interface LegalDocumentContent {
   sections: LegalSection[];
 }
 
-export const LEGAL_DOCUMENTS: Record<LegalPageKey, Record<Locale, LegalDocumentContent>> = {
+export const LEGAL_DOCUMENTS: Record<
+  LegalPageKey,
+  Record<CoreLocale, LegalDocumentContent> & Partial<Record<Locale, LegalDocumentContent>>
+> = {
   about: {
     en: {
       eyebrow: 'About CENTER CAFFE',

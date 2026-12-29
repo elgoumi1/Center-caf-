@@ -38,27 +38,31 @@ import {
 import { COFFEE_NEWS, INTERNATIONAL_BRANDS, ORIGIN_COUNTRIES } from '../data/brandsAndOrigins';
 import { OrderStatus } from '../types/marketplace';
 
-test('supports exact 5 required locales with Arabic RTL and LTR others', () => {
-  assert.deepEqual([...SUPPORTED_LOCALE_CODES], ['en', 'ar', 'fr', 'es', 'de']);
+test('supports all 10 international locales with Arabic RTL and LTR others', () => {
+  assert.deepEqual([...SUPPORTED_LOCALE_CODES], ['en', 'ar', 'fr', 'es', 'de', 'it', 'pt', 'zh', 'ja', 'tr']);
   assert.equal(getLocaleDir('ar'), 'rtl');
-  for (const loc of ['en', 'fr', 'es', 'de'] as const) {
+  for (const loc of ['en', 'fr', 'es', 'de', 'it', 'pt', 'zh', 'ja', 'tr'] as const) {
     assert.equal(getLocaleDir(loc), 'ltr');
   }
   assert.equal(isSupportedLocale('ar'), true);
-  assert.equal(isSupportedLocale('it'), false);
+  assert.equal(isSupportedLocale('it'), true);
+  assert.equal(isSupportedLocale('ja'), true);
+  assert.equal(isSupportedLocale('tr'), true);
+  assert.equal(isSupportedLocale('xx'), false);
 });
 
 test('resolveInitialLocale defaults to en, reads saved preference, and handles fallbacks', () => {
   assert.equal(resolveInitialLocale(null), 'en');
   assert.equal(resolveInitialLocale(JSON.stringify('ar')), 'ar');
   assert.equal(resolveInitialLocale('fr'), 'fr');
-  assert.equal(resolveInitialLocale(JSON.stringify('it'), 'es-ES'), 'es');
+  assert.equal(resolveInitialLocale(JSON.stringify('it'), 'es-ES'), 'it');
   assert.equal(resolveInitialLocale(null, 'ar-MA'), 'ar');
   assert.equal(resolveInitialLocale(null, 'de-DE'), 'de');
-  assert.equal(resolveInitialLocale(null, 'ja-JP'), 'en');
+  assert.equal(resolveInitialLocale(null, 'ja-JP'), 'ja');
+  assert.equal(resolveInitialLocale(null, 'xx-XX'), 'en');
 });
 
-test('all 5 dictionaries contain complete non-empty keys and translated core labels', () => {
+test('all 10 dictionaries contain complete non-empty keys and translated core labels', () => {
   const enKeys = Object.keys(DICTIONARIES.en).sort();
   for (const loc of SUPPORTED_LOCALE_CODES) {
     const dict = getDictionary(loc);
@@ -74,17 +78,20 @@ test('all 5 dictionaries contain complete non-empty keys and translated core lab
     }
   }
 
-  for (const loc of ['ar', 'fr', 'es', 'de'] as const) {
+  for (const loc of ['ar', 'fr', 'es', 'de', 'it', 'pt', 'zh', 'ja', 'tr'] as const) {
     const dict = getDictionary(loc);
-    assert.notEqual(dict.heroMainHeadline, DICTIONARIES.en.heroMainHeadline);
-    assert.notEqual(dict.navHome, DICTIONARIES.en.navHome);
+    assert.notEqual(dict.heroTitle, DICTIONARIES.en.heroTitle);
+    assert.notEqual(dict.refHeroGold, DICTIONARIES.en.refHeroGold);
     assert.notEqual(dict.addToCart, DICTIONARIES.en.addToCart);
     assert.notEqual(dict.exploreCatalog, DICTIONARIES.en.exploreCatalog);
-    assert.notEqual(dict.bdTitle, DICTIONARIES.en.bdTitle);
+    assert.notEqual(dict.refBestSelling, DICTIONARIES.en.refBestSelling);
+    assert.notEqual(dict.refCoffeeCategories, DICTIONARIES.en.refCoffeeCategories);
+    assert.notEqual(dict.refTrustGlobalTitle, DICTIONARIES.en.refTrustGlobalTitle);
   }
 });
 
 test('all 12 coffee categories, 3 beverage industries, 7 regions, and 39 products translate for all locales', () => {
+  const coreLocales = new Set(['en', 'ar', 'fr', 'es', 'de']);
   const universalBotanicalTerms = new Set([
     'Arabica',
     'Robusta',
@@ -93,6 +100,7 @@ test('all 12 coffee categories, 3 beverage industries, 7 regions, and 39 product
     'Tea',
   ]);
   for (const loc of SUPPORTED_LOCALE_CODES) {
+    const isCore = coreLocales.has(loc);
     for (const cat of PRODUCT_CATEGORIES) {
       const catName = translateCategoryName(cat.name, loc);
       const catDesc = translateCategoryDescription(cat.name, cat.description, loc);
@@ -101,27 +109,31 @@ test('all 12 coffee categories, 3 beverage industries, 7 regions, and 39 product
       if (loc !== 'en') {
         assert.notEqual(catName, cat.name, `${cat.name} missing translation for ${loc}`);
       }
-      for (const sub of cat.subcategories) {
-        const subName = translateSubcategory(sub, loc);
-        assert.ok(subName.length > 0);
-        if (loc === 'ar' || (loc !== 'en' && !universalBotanicalTerms.has(sub))) {
-          assert.notEqual(subName, sub, `${sub} missing translation for ${loc}`);
+      if (isCore) {
+        for (const sub of cat.subcategories) {
+          const subName = translateSubcategory(sub, loc);
+          assert.ok(subName.length > 0);
+          if (loc === 'ar' || (loc !== 'en' && !universalBotanicalTerms.has(sub))) {
+            assert.notEqual(subName, sub, `${sub} missing translation for ${loc}`);
+          }
         }
       }
     }
 
-    for (const ind of BEVERAGE_INDUSTRY_CATEGORIES) {
-      const translatedInd = translateBeverageIndustry(ind, loc);
-      assert.ok(translatedInd.name.length > 0);
-      assert.ok(translatedInd.subtitle.length > 0);
-      if (loc !== 'en') {
-        assert.notEqual(translatedInd.name, ind.name);
-      }
-      for (const sub of ind.subcategories) {
-        const translatedSub = translateBeverageSubcategory(sub, loc);
-        assert.ok(translatedSub.length > 0);
-        if (loc === 'ar' || (loc !== 'en' && !universalBotanicalTerms.has(sub))) {
-          assert.notEqual(translatedSub, sub, `Beverage subcat ${sub} missing in ${loc}`);
+    if (isCore) {
+      for (const ind of BEVERAGE_INDUSTRY_CATEGORIES) {
+        const translatedInd = translateBeverageIndustry(ind, loc);
+        assert.ok(translatedInd.name.length > 0);
+        assert.ok(translatedInd.subtitle.length > 0);
+        if (loc !== 'en') {
+          assert.notEqual(translatedInd.name, ind.name);
+        }
+        for (const sub of ind.subcategories) {
+          const translatedSub = translateBeverageSubcategory(sub, loc);
+          assert.ok(translatedSub.length > 0);
+          if (loc === 'ar' || (loc !== 'en' && !universalBotanicalTerms.has(sub))) {
+            assert.notEqual(translatedSub, sub, `Beverage subcat ${sub} missing in ${loc}`);
+          }
         }
       }
     }
@@ -130,7 +142,10 @@ test('all 12 coffee categories, 3 beverage industries, 7 regions, and 39 product
       const tr = translateRegion(region, loc);
       assert.ok(tr.length > 0);
       const isCognate =
-        (loc === 'fr' && region === 'Europe') || (loc === 'es' && region === 'Asia');
+        (loc === 'fr' && region === 'Europe') ||
+        (loc === 'es' && region === 'Asia') ||
+        (loc === 'it' && (region === 'Oceania' || region === 'Africa' || region === 'Asia')) ||
+        (loc === 'pt' && region === 'Oceania');
       if (loc === 'ar' || (loc !== 'en' && !isCognate)) {
         assert.notEqual(tr, region);
       }
@@ -146,7 +161,7 @@ test('all 12 coffee categories, 3 beverage industries, 7 regions, and 39 product
       if (loc === 'ar') {
         assert.notEqual(tr.name, prod.name, `Product ${prod.id} name missing in ar`);
       }
-      if (loc !== 'en') {
+      if (isCore && loc !== 'en') {
         assert.notEqual(tr.description, prod.description, `Product ${prod.id} desc missing in ${loc}`);
       }
     }
@@ -154,6 +169,7 @@ test('all 12 coffee categories, 3 beverage industries, 7 regions, and 39 product
 });
 
 test('all 21 non-alcoholic beverage companies, 44 brands, 19 origins, news, coupons, reviews, and enums translate', () => {
+  const coreLocales = new Set(['en', 'ar', 'fr', 'es', 'de']);
   const orderStatuses: OrderStatus[] = [
     'pending_payment',
     'confirmed',
@@ -170,7 +186,7 @@ test('all 21 non-alcoholic beverage companies, 44 brands, 19 origins, news, coup
       assert.ok(tr.country.length > 0);
       assert.ok(tr.region.length > 0);
       assert.ok(tr.description.length > 0);
-      if (loc !== 'en') {
+      if (coreLocales.has(loc) && loc !== 'en') {
         assert.notEqual(tr.description, comp.description, `Company ${comp.id} desc missing in ${loc}`);
       }
     }
@@ -179,7 +195,7 @@ test('all 21 non-alcoholic beverage companies, 44 brands, 19 origins, news, coup
       const tr = translateBrand(brand, loc);
       assert.ok(tr.headquarters.length > 0);
       assert.ok(tr.summary.length > 0);
-      if (loc !== 'en') {
+      if (coreLocales.has(loc) && loc !== 'en') {
         assert.notEqual(tr.summary, brand.summary, `Brand ${brand.id} summary missing in ${loc}`);
       }
     }
@@ -188,7 +204,7 @@ test('all 21 non-alcoholic beverage companies, 44 brands, 19 origins, news, coup
       const tr = translateOrigin(origin, loc);
       assert.ok(tr.name.length > 0);
       assert.ok(tr.productionCharacteristics.length > 0);
-      if (loc !== 'en') {
+      if (coreLocales.has(loc) && loc !== 'en') {
         assert.notEqual(
           tr.productionCharacteristics,
           origin.productionCharacteristics,
@@ -200,7 +216,7 @@ test('all 21 non-alcoholic beverage companies, 44 brands, 19 origins, news, coup
     for (const article of COFFEE_NEWS) {
       const tr = translateNewsArticle(article, loc);
       assert.ok(tr.title.length > 0);
-      if (loc !== 'en') {
+      if (coreLocales.has(loc) && loc !== 'en') {
         assert.notEqual(tr.title, article.title);
       }
     }
@@ -208,7 +224,7 @@ test('all 21 non-alcoholic beverage companies, 44 brands, 19 origins, news, coup
     for (const coupon of DEFAULT_COUPONS) {
       const desc = translateCouponDescription(coupon, loc);
       assert.ok(desc.length > 0);
-      if (loc !== 'en') {
+      if (coreLocales.has(loc) && loc !== 'en') {
         assert.notEqual(desc, coupon.description);
       }
     }

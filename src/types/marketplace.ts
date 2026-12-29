@@ -1,4 +1,6 @@
-export type Locale = 'en' | 'ar' | 'fr' | 'es' | 'de';
+export type CoreLocale = 'en' | 'ar' | 'fr' | 'es' | 'de';
+export type ExtendedLocale = 'it' | 'pt' | 'zh' | 'ja' | 'tr';
+export type Locale = CoreLocale | ExtendedLocale;
 export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'MAD';
 export type UserRole = 'customer' | 'seller' | 'manufacturer' | 'admin';
 export type DataOrigin = 'verified_reference' | 'sample_demo' | 'seller_listed';

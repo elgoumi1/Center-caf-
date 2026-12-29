@@ -1,18 +1,35 @@
 import { CurrencyCode, Locale } from '../types/marketplace';
 
-export const SUPPORTED_LOCALE_CODES: readonly Locale[] = ['en', 'ar', 'fr', 'es', 'de'] as const;
+export const SUPPORTED_LOCALE_CODES: readonly Locale[] = [
+  'en',
+  'ar',
+  'fr',
+  'es',
+  'de',
+  'it',
+  'pt',
+  'zh',
+  'ja',
+  'tr',
+] as const;
 
 export const LOCALE_METADATA: {
   code: Locale;
   label: string;
   nativeLabel: string;
+  shortCode: string;
   dir: 'ltr' | 'rtl';
 }[] = [
-  { code: 'en', label: 'English', nativeLabel: 'English', dir: 'ltr' },
-  { code: 'ar', label: 'Arabic', nativeLabel: 'العربية', dir: 'rtl' },
-  { code: 'fr', label: 'French', nativeLabel: 'Français', dir: 'ltr' },
-  { code: 'es', label: 'Spanish', nativeLabel: 'Español', dir: 'ltr' },
-  { code: 'de', label: 'German', nativeLabel: 'Deutsch', dir: 'ltr' },
+  { code: 'en', label: 'English', nativeLabel: 'English', shortCode: 'EN', dir: 'ltr' },
+  { code: 'ar', label: 'Arabic', nativeLabel: 'العربية', shortCode: 'AR', dir: 'rtl' },
+  { code: 'fr', label: 'French', nativeLabel: 'Français', shortCode: 'FR', dir: 'ltr' },
+  { code: 'es', label: 'Spanish', nativeLabel: 'Español', shortCode: 'ES', dir: 'ltr' },
+  { code: 'de', label: 'German', nativeLabel: 'Deutsch', shortCode: 'DE', dir: 'ltr' },
+  { code: 'it', label: 'Italian', nativeLabel: 'Italiano', shortCode: 'IT', dir: 'ltr' },
+  { code: 'pt', label: 'Portuguese', nativeLabel: 'Português', shortCode: 'PT', dir: 'ltr' },
+  { code: 'zh', label: 'Chinese', nativeLabel: '中文', shortCode: 'ZH', dir: 'ltr' },
+  { code: 'ja', label: 'Japanese', nativeLabel: '日本語', shortCode: 'JA', dir: 'ltr' },
+  { code: 'tr', label: 'Turkish', nativeLabel: 'Türkçe', shortCode: 'TR', dir: 'ltr' },
 ];
 
 export const CURRENCY_RATES_MAP: Record<
@@ -803,5 +820,74 @@ export interface UiDictionary {
   productTechDossierLabel: string;
   footerAdsTxt: string;
   breadcrumbAria: string;
+
+  // Premium 3D Showcase & Reference Header Keys
+  refMyAccount: string;
+  refWishlist: string;
+  refChatWhatsApp: string;
+  refContactUs: string;
+  refNavShop: string;
+  refNavCategories: string;
+  refNavCoffeeBrands: string;
+  refNavCoffeeMachines: string;
+  refNavAccessories: string;
+  refNavManufacturers: string;
+  refNavWholesale: string;
+  refNavContact: string;
+  refHeroTop: string;
+  refHeroMid: string;
+  refHeroGold: string;
+  refHeroSubtitle: string;
+  refExploreCollection: string;
+  refBestSelling: string;
+  refNewArrivals: string;
+  refCoffeeCategories: string;
+  refViewAll: string;
+  refAdded: string;
+  refCatInstant: string;
+  refCatGround: string;
+  refCatBeans: string;
+  refCatCapsules: string;
+  refCatMachines: string;
+  refCatAccessories: string;
+  refPlantationHeadline: string;
+  refExploreWorld: string;
+  refTrustGlobalTitle: string;
+  refTrustGlobalSub: string;
+  refTrustSecureTitle: string;
+  refTrustSecureSub: string;
+  refTrustFastTitle: string;
+  refTrustFastSub: string;
+  refTrustSupportTitle: string;
+  refTrustSupportSub: string;
+  refSlidePrevAria: string;
+  refSlideNextAria: string;
+  refMenuAllCoffeeProducts: string;
+  refMenuBestSellers: string;
+  refMenuNewArrivals: string;
+  refMenuWholesaleLots: string;
+  refMenuInstantCoffee: string;
+  refMenuGroundCoffee: string;
+  refMenuCoffeeBeans: string;
+  refMenuCapsulesPods: string;
+  refMenuGrinders: string;
+  refMenuSpareParts: string;
+  refMenuEspressoMachines: string;
+  refMenuCoffeeGuides: string;
+  refMenuAllBrands: string;
+  refMenuOrigins: string;
+  refMenuBeverageDir: string;
+  refMenuCountryDir: string;
+  refMenuSellerPortal: string;
+  refMenuAdminConsole: string;
+  refMenuCompare: string;
+  refMenuOrders: string;
+  refMenuAboutUs: string;
+  refMenuPrivacy: string;
+  refMenuTerms: string;
+  refMenuDisclaimer: string;
+  refQuickContactAria: string;
+  refEmailUs: string;
 }
+
 

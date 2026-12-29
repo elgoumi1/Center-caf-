@@ -11,6 +11,11 @@ import { AR_DICTIONARY } from './dictionaries/ar';
 import { FR_DICTIONARY } from './dictionaries/fr';
 import { ES_DICTIONARY } from './dictionaries/es';
 import { DE_DICTIONARY } from './dictionaries/de';
+import { IT_DICTIONARY } from './dictionaries/it';
+import { PT_DICTIONARY } from './dictionaries/pt';
+import { ZH_DICTIONARY } from './dictionaries/zh';
+import { JA_DICTIONARY } from './dictionaries/ja';
+import { TR_DICTIONARY } from './dictionaries/tr';
 
 export const DICTIONARIES: Record<Locale, UiDictionary> = {
   en: EN_DICTIONARY,
@@ -18,6 +23,11 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
   fr: FR_DICTIONARY,
   es: ES_DICTIONARY,
   de: DE_DICTIONARY,
+  it: IT_DICTIONARY,
+  pt: PT_DICTIONARY,
+  zh: ZH_DICTIONARY,
+  ja: JA_DICTIONARY,
+  tr: TR_DICTIONARY,
 };
 
 export function getDictionary(locale: Locale): UiDictionary {
@@ -34,3 +44,4 @@ export {
 };
 export type { UiDictionary };
 export * from './contentTranslations';
+export * from './showcaseTranslations';

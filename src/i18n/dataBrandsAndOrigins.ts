@@ -1,6 +1,6 @@
-import { Locale } from '../types/marketplace';
+import { CoreLocale } from '../types/marketplace';
 
-type Lang4 = Exclude<Locale, 'en'>;
+type Lang4 = Exclude<CoreLocale, 'en'>;
 
 export const BRAND_SPECIALTY_TRANSLATIONS: Record<string, Record<Lang4, string>> = {
   'Instant Coffee': { ar: 'قهوة فورية', fr: 'Café Instantané', es: 'Café Instantáneo', de: 'Instantkaffee' },

@@ -7,21 +7,21 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-arabic: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-    --cc-bg-canvas: #FFFFFF;
-    --cc-bg-surface: #F8F7F4;
-    --cc-bg-subtle: #FAFAFA;
-    --cc-text-primary: #18181B;
-    --cc-text-muted: #52525B;
-    --cc-border-subtle: #E6E0D6;
-    --cc-accent-gold: #9A6B2F;
-    --cc-accent-gold-hover: #825824;
+    --cc-bg-canvas: #F7EFE3;
+    --cc-bg-surface: #FFFBF5;
+    --cc-bg-subtle: #F2E7D8;
+    --cc-text-primary: #241208;
+    --cc-text-muted: #5C4332;
+    --cc-border-subtle: #E2D2BA;
+    --cc-accent-gold: #D9A13B;
+    --cc-accent-gold-hover: #C28C2B;
     color-scheme: light;
   }
 
   html {
     background-color: var(--cc-bg-canvas);
     color: var(--cc-text-primary);
-    scrollbar-color: #D4CFC7 #FAFAFA;
+    scrollbar-color: #C7B091 #F2E7D8;
   }
 
   body {
@@ -36,17 +36,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #FAFAFA;
+    background: #F2E7D8;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #D6CFC3;
+    background: #C7B091;
     border-radius: 9999px;
-    border: 2px solid #FAFAFA;
+    border: 2px solid #F2E7D8;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #B8AE9E;
+    background: #9E7B4F;
   }
 
   h1, h2, h3, .font-display {

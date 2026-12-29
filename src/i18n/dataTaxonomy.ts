@@ -1,10 +1,10 @@
-import { Locale } from '../types/marketplace';
+import { CoreLocale } from '../types/marketplace';
 
-type LocalizedRecord = Record<Exclude<Locale, 'en'>, string>;
+type LocalizedRecord = Record<Exclude<CoreLocale, 'en'>, string>;
 
 export const COFFEE_CATEGORY_TRANSLATIONS: Record<
   string,
-  Record<Exclude<Locale, 'en'>, { name: string; description: string }>
+  Record<Exclude<CoreLocale, 'en'>, { name: string; description: string }>
 > = {
   'Coffee Beans': {
     ar: {
@@ -339,7 +339,7 @@ export const COFFEE_SUBCATEGORY_TRANSLATIONS: Record<string, LocalizedRecord> = 
 
 export const BEVERAGE_INDUSTRY_TRANSLATIONS: Record<
   string,
-  Record<Exclude<Locale, 'en'>, { name: string; subtitle: string }>
+  Record<Exclude<CoreLocale, 'en'>, { name: string; subtitle: string }>
 > = {
   coffee_industry: {
     ar: {

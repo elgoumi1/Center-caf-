@@ -1,6 +1,6 @@
-import { Locale } from '../types/marketplace';
+import { CoreLocale } from '../types/marketplace';
 
-type Lang4 = Exclude<Locale, 'en'>;
+type Lang4 = Exclude<CoreLocale, 'en'>;
 
 export interface LocalizedBeverageCompanyEntry {
   headquarters: string;

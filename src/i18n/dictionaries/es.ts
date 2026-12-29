@@ -1,6 +1,8 @@
 import { UiDictionary } from '../types';
+import { SHOWCASE_UI } from '../showcaseTranslations';
 
 export const ES_DICTIONARY: UiDictionary = {
+  ...SHOWCASE_UI.es,
   tagline: 'Descubre el Mundo del Café',
   heroTitle: 'El Mercado Global del Café, Comercio Internacional y Maquinaria',
   heroSubtitle:
@@ -479,7 +481,7 @@ export const ES_DICTIONARY: UiDictionary = {
   footerComplianceNotice:
     'Directorio Comercial Especializado 100% Libre de Alcohol: Los perfiles de fabricantes y cafeterías ofrecen abastecimiento verificado con pago en carrito y pedidos por WhatsApp (+212 714 640 107). Las marcas comerciales se citan solo para identificación.',
   footerCopyrightSuffix: 'CENTER CAFFE – THE WORLD OF COFFEE',
-  footerBottomRight: 'Multidivisa (USD / EUR / GBP / MAD) · 5 Idiomas incl. Árabe RTL',
+  footerBottomRight: 'Multidivisa (USD / EUR / GBP / MAD) · 10 Idiomas incl. Árabe RTL',
 
   utilityLight: 'Claro',
   utilityDark: 'Oscuro',

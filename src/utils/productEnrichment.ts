@@ -1,4 +1,4 @@
-import { Locale, Product, ProductFaq, ProductSpec } from '../types/marketplace';
+import { CoreLocale, Locale, Product, ProductFaq, ProductSpec } from '../types/marketplace';
 import { translateProduct } from '../i18n';
 
 export interface ProductDetailsEnrichment {
@@ -48,7 +48,8 @@ interface CategoryKnowledgeTemplate {
   }) => ProductFaq[];
 }
 
-const KNOWLEDGE_BY_LOCALE: Record<Locale, Record<CategoryKey, CategoryKnowledgeTemplate>> = {
+const KNOWLEDGE_BY_LOCALE: Record<CoreLocale, Record<CategoryKey, CategoryKnowledgeTemplate>> &
+  Partial<Record<Locale, Record<CategoryKey, CategoryKnowledgeTemplate>>> = {
   en: {
     beans: {
       overviewSuffix:

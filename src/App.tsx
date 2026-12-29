@@ -15,6 +15,7 @@ import { CompareView, WishlistView } from './components/CompareAndWishlistView';
 import { ContactUsPage, LegalDocumentView } from './components/ComplianceAndTrustPages';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { FloatingContactButtons } from './components/FloatingContactButtons';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomePage } from './components/HomePage';
@@ -71,7 +72,7 @@ const MarketplaceShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#18181B]">
+    <div className="min-h-screen flex flex-col bg-[#F7EFE3] text-[#241208]">
       <TopContactBar />
       <Header />
       {route !== 'home' && <UtilityBar />}
@@ -80,6 +81,7 @@ const MarketplaceShell: React.FC = () => {
       </main>
       <Footer />
       <CartDrawer />
+      <FloatingContactButtons />
       <OfflineIndicator />
       <CookieConsentBanner />
     </div>

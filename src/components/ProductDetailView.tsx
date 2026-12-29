@@ -23,6 +23,7 @@ import {
   buildProductFaqJsonLd,
   getProductDetailsEnrichment,
 } from '../utils/productEnrichment';
+import { ALL_SHOWCASE_PRODUCTS } from '../data/homepageShowcase';
 import { ProductCard } from './ProductCard';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -46,7 +47,10 @@ export const ProductDetailView: React.FC = () => {
   } = useMarketplace();
 
   const product = useMemo(
-    () => products.find((p) => p.id === selectedProductId) || products[0],
+    () =>
+      products.find((p) => p.id === selectedProductId) ||
+      ALL_SHOWCASE_PRODUCTS.find((p) => p.id === selectedProductId) ||
+      products[0],
     [products, selectedProductId]
   );
 

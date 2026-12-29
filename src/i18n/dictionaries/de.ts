@@ -1,6 +1,8 @@
 import { UiDictionary } from '../types';
+import { SHOWCASE_UI } from '../showcaseTranslations';
 
 export const DE_DICTIONARY: UiDictionary = {
+  ...SHOWCASE_UI.de,
   tagline: 'Entdecke die Welt des Kaffees',
   heroTitle: 'Der Globale Marktplatz für Kaffeekultur, Handel & Maschinentechnik',
   heroSubtitle:
@@ -479,7 +481,7 @@ export const DE_DICTIONARY: UiDictionary = {
   footerComplianceNotice:
     '100% Alkoholfreies Fachhandelsverzeichnis: Hersteller- und Café-Profile bieten geprüfte Bezugstransparenz mit Warenkorb-Checkout und WhatsApp-Bestellung (+212 714 640 107). Marken dienen ausschließlich der Identifikation.',
   footerCopyrightSuffix: 'CENTER CAFFE – THE WORLD OF COFFEE',
-  footerBottomRight: 'Mehrwährungsfähig (USD / EUR / GBP / MAD) · 5 Sprachen inkl. Arabisch RTL',
+  footerBottomRight: 'Mehrwährungsfähig (USD / EUR / GBP / MAD) · 10 Sprachen inkl. Arabisch RTL',
 
   utilityLight: 'Hell',
   utilityDark: 'Dunkel',

@@ -2,7 +2,9 @@ import {
   BeverageCompanyProfile,
   BeverageIndustryCategory,
   BrandDirectoryEntry,
+  CoreLocale,
   CouponDefinition,
+  ExtendedLocale,
   Locale,
   NewsArticle,
   OrderStatus,
@@ -22,6 +24,12 @@ import {
   WORLD_REGION_TRANSLATIONS,
 } from './dataTaxonomy';
 import {
+  EXTENDED_CATEGORY_TRANSLATIONS,
+  EXTENDED_COUNTRIES,
+  EXTENDED_REGIONS,
+} from './dataExtendedTaxonomy';
+import { SHOWCASE_PRODUCT_TRANSLATIONS } from './showcaseTranslations';
+import {
   COUPON_DESC_TRANSLATIONS,
   NEWS_TRANSLATIONS,
   PRODUCT_TRANSLATIONS,
@@ -35,8 +43,17 @@ import {
   ORIGIN_TRANSLATIONS,
 } from './dataBrandsAndOrigins';
 
+type CoreNonEn = Exclude<CoreLocale, 'en'>;
+
+function isExtendedLocale(locale: Locale): locale is ExtendedLocale {
+  return locale === 'it' || locale === 'pt' || locale === 'zh' || locale === 'ja' || locale === 'tr';
+}
+
 export function translateCategoryName(categoryName: string, locale: Locale): string {
   if (locale === 'en') return categoryName;
+  if (isExtendedLocale(locale)) {
+    return EXTENDED_CATEGORY_TRANSLATIONS[categoryName]?.[locale]?.name ?? categoryName;
+  }
   return COFFEE_CATEGORY_TRANSLATIONS[categoryName]?.[locale]?.name ?? categoryName;
 }
 
@@ -46,11 +63,14 @@ export function translateCategoryDescription(
   locale: Locale
 ): string {
   if (locale === 'en') return fallbackDesc;
+  if (isExtendedLocale(locale)) {
+    return EXTENDED_CATEGORY_TRANSLATIONS[categoryName]?.[locale]?.description ?? fallbackDesc;
+  }
   return COFFEE_CATEGORY_TRANSLATIONS[categoryName]?.[locale]?.description ?? fallbackDesc;
 }
 
 export function translateSubcategory(subcategory: string, locale: Locale): string {
-  if (locale === 'en') return subcategory;
+  if (locale === 'en' || isExtendedLocale(locale)) return subcategory;
   return COFFEE_SUBCATEGORY_TRANSLATIONS[subcategory]?.[locale] ?? subcategory;
 }
 
@@ -58,7 +78,7 @@ export function translateBeverageIndustry(
   industry: Pick<BeverageIndustryCategory, 'id' | 'name' | 'subtitle'>,
   locale: Locale
 ): { name: string; subtitle: string } {
-  if (locale === 'en') {
+  if (locale === 'en' || isExtendedLocale(locale)) {
     return { name: industry.name, subtitle: industry.subtitle };
   }
   return (
@@ -70,17 +90,23 @@ export function translateBeverageIndustry(
 }
 
 export function translateBeverageSubcategory(subcat: string, locale: Locale): string {
-  if (locale === 'en') return subcat;
+  if (locale === 'en' || isExtendedLocale(locale)) return subcat;
   return BEVERAGE_SUBCATEGORY_TRANSLATIONS[subcat]?.[locale] ?? subcat;
 }
 
 export function translateRegion(region: string, locale: Locale): string {
   if (locale === 'en') return region;
+  if (isExtendedLocale(locale)) {
+    return EXTENDED_REGIONS[region]?.[locale] ?? region;
+  }
   return WORLD_REGION_TRANSLATIONS[region]?.[locale] ?? region;
 }
 
 export function translateCountry(country: string, locale: Locale): string {
   if (locale === 'en') return country;
+  if (isExtendedLocale(locale)) {
+    return EXTENDED_COUNTRIES[country]?.[locale] ?? country;
+  }
   return COUNTRY_TRANSLATIONS[country]?.[locale] ?? country;
 }
 
@@ -89,11 +115,18 @@ const REFERENCE_LISTING_SUFFIX: Record<Exclude<Locale, 'en'>, string> = {
   fr: '(Fiche de référence)',
   es: '(Ficha de referencia)',
   de: '(Referenzeintrag)',
+  it: '(Scheda di riferimento)',
+  pt: '(Ficha de referência)',
+  zh: '（参考条目）',
+  ja: '（参考リスト）',
+  tr: '(Referans Kaydı)',
 };
 
 export function translatePartyLabel(label: string, locale: Locale): string {
   if (locale === 'en') return label;
-  const direct = SELLER_OR_MFG_TRANSLATIONS[label]?.[locale];
+  const direct = isExtendedLocale(locale)
+    ? undefined
+    : SELLER_OR_MFG_TRANSLATIONS[label]?.[locale];
   if (direct) return direct;
   if (label.includes('(Reference Listing)')) {
     return label.replace('(Reference Listing)', REFERENCE_LISTING_SUFFIX[locale]);
@@ -129,11 +162,14 @@ export function translateProduct(
     };
   }
 
-  const localized = PRODUCT_TRANSLATIONS[product.id]?.[locale];
+  const showcaseTr = SHOWCASE_PRODUCT_TRANSLATIONS[product.id]?.[locale];
+  const localized = isExtendedLocale(locale)
+    ? undefined
+    : PRODUCT_TRANSLATIONS[product.id]?.[locale as CoreNonEn];
   return {
-    name: localized?.name ?? product.name,
-    description: localized?.description ?? product.description,
-    shippingSummary: localized?.shippingSummary ?? product.shippingSummary,
+    name: showcaseTr?.name ?? localized?.name ?? product.name,
+    description: showcaseTr?.description ?? localized?.description ?? product.description,
+    shippingSummary: showcaseTr?.shippingSummary ?? localized?.shippingSummary ?? product.shippingSummary,
     sellerName: translatePartyLabel(product.sellerName, locale),
     manufacturer: translatePartyLabel(product.manufacturer, locale),
     category: translateCategoryName(product.category, locale),
@@ -167,7 +203,9 @@ export function translateBeverageCompany(
     };
   }
 
-  const localized = BEVERAGE_COMPANY_TRANSLATIONS[company.id]?.[locale];
+  const localized = isExtendedLocale(locale)
+    ? undefined
+    : BEVERAGE_COMPANY_TRANSLATIONS[company.id]?.[locale as CoreNonEn];
   return {
     country: translateCountry(company.country, locale),
     region: translateRegion(company.region, locale),
@@ -196,12 +234,17 @@ export function translateBrand(
     };
   }
 
-  const localized = BRAND_TRANSLATIONS[brand.id]?.[locale];
+  const localized = isExtendedLocale(locale)
+    ? undefined
+    : BRAND_TRANSLATIONS[brand.id]?.[locale as CoreNonEn];
   return {
     headquarters: localized?.headquarters ?? brand.headquarters,
     summary: localized?.summary ?? brand.summary,
     specialties: brand.specialties.map(
-      (item) => BRAND_SPECIALTY_TRANSLATIONS[item]?.[locale] ?? item
+      (item) =>
+        isExtendedLocale(locale)
+          ? item
+          : BRAND_SPECIALTY_TRANSLATIONS[item]?.[locale as CoreNonEn] ?? item
     ),
   };
 }
@@ -224,7 +267,9 @@ export function translateOrigin(
     };
   }
 
-  const localized = ORIGIN_TRANSLATIONS[origin.id]?.[locale];
+  const localized = isExtendedLocale(locale)
+    ? undefined
+    : ORIGIN_TRANSLATIONS[origin.id]?.[locale as CoreNonEn];
   return {
     name: translateCountry(origin.name, locale),
     regionLabel: translateRegion(origin.regionLabel, locale),
@@ -244,7 +289,7 @@ export function translateNewsArticle(
   readTime: string;
   excerpt: string;
 } {
-  if (locale === 'en') {
+  if (locale === 'en' || isExtendedLocale(locale)) {
     return {
       title: article.title,
       category: article.category,
@@ -255,7 +300,7 @@ export function translateNewsArticle(
   }
 
   return (
-    NEWS_TRANSLATIONS[article.id]?.[locale] ?? {
+    NEWS_TRANSLATIONS[article.id]?.[locale as CoreNonEn] ?? {
       title: article.title,
       category: article.category,
       date: article.date,
@@ -266,20 +311,20 @@ export function translateNewsArticle(
 }
 
 export function translateCouponDescription(coupon: CouponDefinition, locale: Locale): string {
-  if (locale === 'en') return coupon.description;
-  return COUPON_DESC_TRANSLATIONS[coupon.code]?.[locale] ?? coupon.description;
+  if (locale === 'en' || isExtendedLocale(locale)) return coupon.description;
+  return COUPON_DESC_TRANSLATIONS[coupon.code]?.[locale as CoreNonEn] ?? coupon.description;
 }
 
 export function translateReview(
   review: ProductReview,
   locale: Locale
 ): { authorName: string; comment: string } {
-  if (locale === 'en') {
+  if (locale === 'en' || isExtendedLocale(locale)) {
     return { authorName: review.authorName, comment: review.comment };
   }
 
   return (
-    REVIEW_TRANSLATIONS[review.id]?.[locale] ?? {
+    REVIEW_TRANSLATIONS[review.id]?.[locale as CoreNonEn] ?? {
       authorName: review.authorName,
       comment: review.comment,
     }

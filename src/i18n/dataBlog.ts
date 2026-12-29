@@ -1,7 +1,7 @@
-import { Locale } from '../types/marketplace';
+import { CoreLocale, Locale } from '../types/marketplace';
 import { BlogArticleSection, COFFEE_BLOG_ARTICLES, CoffeeBlogArticle } from '../data/coffeeBlog';
 
-type Lang4 = Exclude<Locale, 'en'>;
+type Lang4 = Exclude<CoreLocale, 'en'>;
 
 export interface LocalizedBlogEntry {
   category: string;
@@ -691,7 +691,7 @@ export function translateBlogArticle(
   locale: Locale
 ): CoffeeBlogArticle {
   if (locale === 'en') return article;
-  const localized = BLOG_TRANSLATIONS[article.slug]?.[locale];
+  const localized = BLOG_TRANSLATIONS[article.slug]?.[locale as Lang4];
   if (!localized) return article;
   return {
     ...article,

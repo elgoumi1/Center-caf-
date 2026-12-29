@@ -6,7 +6,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'A',
     name: 'Coffee Beans',
     description: 'Whole green and roasted Arabica, Robusta, Liberica, Excelsa, and single-origin microlots.',
-    imageUrl: '/assets/aistudio/1797519086902_e772f866.jpg',
+    imageUrl: '/src/assets/images/cat_3d_coffee_beans_1798545588754.jpg',
     subcategories: [
       'Arabica',
       'Robusta',
@@ -27,7 +27,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'B',
     name: 'Ground Coffee',
     description: 'Precision-milled espresso, Turkish, Arabic cardamom, filter, French press, and Italian grinds.',
-    imageUrl: '/assets/aistudio/1797519015489_a1d2befd.jpg',
+    imageUrl: '/src/assets/images/cat_3d_ground_coffee_1798545587682.jpg',
     subcategories: [
       'Espresso Ground Coffee',
       'Turkish Coffee',
@@ -44,7 +44,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'C',
     name: 'Coffee Capsules & Pods',
     description: 'Aluminum, compostable, and refillable pods for Nespresso, Dolce Gusto, Lavazza, Illy, Keurig, and ESE.',
-    imageUrl: '/src/assets/images/product_nespresso_capsules_pack_1797521746796.jpg',
+    imageUrl: '/src/assets/images/cat_3d_capsules_pods_1798545588036.jpg',
     subcategories: [
       'Nespresso Compatible Capsules',
       'Dolce Gusto Capsules',
@@ -60,7 +60,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'D',
     name: 'Instant Coffee',
     description: 'Freeze-dried crystals, spray-dried soluble blends, 3-in-1 sachets, and microground premium jars.',
-    imageUrl: '/assets/aistudio/1797519031787_a855ef05.jpg',
+    imageUrl: '/src/assets/images/cat_3d_instant_coffee_1798545587022.jpg',
     subcategories: [
       'Instant Coffee',
       'Freeze-Dried Coffee',
@@ -74,7 +74,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'E',
     name: 'Coffee Machines',
     description: 'Home, commercial, automatic, manual, bean-to-cup, capsule, drip, Turkish, and cold brew brewers.',
-    imageUrl: '/assets/aistudio/1797519087927_0420e24e.jpg',
+    imageUrl: '/src/assets/images/cat_3d_coffee_machines_1798545589025.jpg',
     subcategories: [
       'Automatic Espresso Machines',
       'Manual Espresso Machines',
@@ -94,7 +94,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'F',
     name: 'Coffee Grinders',
     description: 'Flat and conical burr grinders, hand mills, single-dose espresso grinders, and commercial mills.',
-    imageUrl: '/src/assets/images/product_commercial_burr_grinder_1797521748725.jpg',
+    imageUrl: '/src/assets/images/cat_3d_burr_grinder_1798545629094.jpg',
     subcategories: [
       'Manual Grinders',
       'Electric Grinders',
@@ -110,7 +110,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'G',
     name: 'Coffee Accessories',
     description: 'Portafilters, calibrated tampers, distribution tools, scales, pitchers, servers, and cleaning kits.',
-    imageUrl: '/src/assets/images/product_pourover_v60_kettle_1797521749640.jpg',
+    imageUrl: '/src/assets/images/cat_3d_accessories_1798545588988.jpg',
     subcategories: [
       'Portafilters',
       'Coffee Tampers',
@@ -132,7 +132,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'H',
     name: 'Coffee Ingredients & Derivatives',
     description: 'Cold brew concentrates, ceremonial matcha, loose-leaf tea, syrups, sauces, creamers, and non-alcoholic coffee mocktail bases.',
-    imageUrl: '/assets/images/cat_syrups_mocktails_bar.jpg',
+    imageUrl: '/src/assets/images/cat_3d_syrups_mocktails_1798545629887.jpg',
     subcategories: [
       'Coffee Extract',
       'Coffee Concentrate',
@@ -155,7 +155,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'I',
     name: 'Professional Equipment',
     description: 'Commercial sorting, grading, water filtration, laboratory cupping, and vending systems.',
-    imageUrl: '/assets/aistudio/1797519093515_42c3eed7.jpg',
+    imageUrl: '/src/assets/images/cat_3d_coffee_machines_1798545589025.jpg',
     subcategories: [
       'Commercial Coffee Equipment',
       'Industrial Roasters',
@@ -174,7 +174,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'J',
     name: 'Coffee Roasting & Production',
     description: 'Drum roasters, green bean processing, cooling trays, valve bags, and QC lab instruments.',
-    imageUrl: '/assets/aistudio/1797519093515_42c3eed7.jpg',
+    imageUrl: '/src/assets/images/cat_3d_cold_brew_matcha_1798545629867.jpg',
     subcategories: [
       'Coffee Roasting Machines',
       'Green Coffee Processing',
@@ -191,7 +191,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'K',
     name: 'Furniture & Café Supplies',
     description: 'Barista counters, café seating, display shelving, takeaway cups, and disposable serviceware.',
-    imageUrl: '/src/assets/images/product_cafe_furniture_cups_1797521749139.jpg',
+    imageUrl: '/src/assets/images/cat_3d_accessories_1798545588988.jpg',
     subcategories: [
       'Coffee Shop Furniture',
       'Café Tables and Chairs',
@@ -208,7 +208,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
     code: 'L',
     name: 'Spare Parts & Maintenance',
     description: 'Rotary pumps, heating elements, group gaskets, burrs, seals, and preventive maintenance kits.',
-    imageUrl: '/src/assets/images/product_espresso_spare_parts_1797521747975.jpg',
+    imageUrl: '/src/assets/images/cat_3d_spare_parts_1798545629984.jpg',
     subcategories: [
       'Espresso Machine Parts',
       'Grinder Parts',
