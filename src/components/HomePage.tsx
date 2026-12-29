@@ -119,68 +119,29 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F7EFE3] text-[#241208] w-full overflow-x-clip">
-      {/* 1. PREMIUM 3D HERO BANNER */}
+    <div className="bg-[#F7EFE3] text-[#241208] w-full">
+      {/* 1. HERO BANNER */}
       <section
         aria-label={dict.heroTitle}
-        className="relative w-full h-[340px] sm:h-[385px] lg:h-[420px] bg-[#1E0E05] overflow-hidden border-b border-[#4A2B16]"
+        className="w-full bg-[#1E0E05] border-b border-[#4A2B16]"
       >
-        <img
-          src="/src/assets/images/hero_3d_center_caffe_1798545586375.jpg"
-          alt={dict.heroSubtitle}
-          className="absolute inset-0 w-full h-full object-cover object-[center_58%] select-none pointer-events-none"
-        />
-
-        {/* Seamless dark-espresso gradient on the start side so white/gold display typography is crystal clear */}
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 ${
-            locale === 'ar'
-              ? 'bg-gradient-to-l from-[#140802]/92 via-[#1A0B04]/68 via-[48%] to-[#140802]/15'
-              : 'bg-gradient-to-r from-[#140802]/92 via-[#1A0B04]/68 via-[48%] to-[#140802]/15'
-          }`}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#160903]/45 via-transparent to-[#160903]/55"
-        />
-
-        <div className="relative max-w-[1440px] mx-auto h-full px-5 sm:px-8 lg:px-12 flex flex-col justify-center">
-          <div className="max-w-[620px] text-start">
-            <h1 className="font-display font-bold uppercase tracking-[0.02em] leading-[0.98] drop-shadow-[0_4px_14px_rgba(0,0,0,0.75)]">
-              <span className="block text-[32px] sm:text-[42px] lg:text-[48px] text-white">
-                {dict.refHeroTop}
-              </span>
-              <span className="block text-[26px] sm:text-[34px] lg:text-[40px] text-[#F9EEDB] mt-0.5">
-                {dict.refHeroMid}
-              </span>
-              <span
-                className={`block bg-gradient-to-b from-[#FFE59B] via-[#EAB94F] to-[#B6781E] bg-clip-text text-transparent mt-0.5 ${
-                  locale === 'ja' || locale === 'zh'
-                    ? 'text-[42px] sm:text-[54px] lg:text-[62px] leading-[1.08] whitespace-nowrap'
-                    : 'text-[54px] sm:text-[72px] lg:text-[86px] leading-[0.92]'
-                }`}
-              >
-                {dict.refHeroGold}
-              </span>
-            </h1>
-
-            <p className="mt-3 text-[13px] sm:text-[15px] text-[#F5E6D0] leading-relaxed max-w-[440px] drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]">
-              {dict.refHeroSubtitle}
-            </p>
-
-            <div className="mt-5">
-              <button
-                type="button"
-                onClick={() => navigate('catalog')}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#F5D275] to-[#D1932C] hover:from-[#FADE8C] hover:to-[#BF8322] text-[#241208] font-extrabold text-[14px] sm:text-[15px] px-7 py-2.5 shadow-[0_8px_22px_rgba(0,0,0,0.45)] border border-[#FFE8A8]/70 transition-transform hover:-translate-y-0.5 cursor-pointer"
-              >
-                <span>{dict.refExploreCollection}</span>
-                <ArrowRight className={`w-4 h-4 stroke-[2.5] ${locale === 'ar' ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
+        <h1 className="sr-only">
+          {`${dict.refHeroTop} ${dict.refHeroMid} ${dict.refHeroGold} — CENTER CAFFE`}
+        </h1>
+        <button
+          type="button"
+          onClick={() => navigate('catalog')}
+          aria-label={dict.refExploreCollection}
+          className="block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A13B] focus-visible:ring-inset"
+        >
+          <img
+            src="/assets/aistudio/1798551485291_be8375f8.jpg"
+            alt={`${dict.refHeroSubtitle} — CENTER CAFÉ`}
+            width={1557}
+            height={608}
+            className="block w-full h-auto max-w-[1920px] mx-auto select-none"
+          />
+        </button>
       </section>
 
       {/* 2. BEST-SELLING PRODUCTS (4× 3D Studio Cards) */}
@@ -274,7 +235,7 @@ export const HomePage: React.FC = () => {
                     aria-hidden="true"
                     className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1A0C05]/88 via-[#1A0C05]/48 to-transparent"
                   />
-                  <span className="absolute inset-x-0 bottom-2 px-3 font-sans font-extrabold text-[14px] sm:text-[15.5px] text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] truncate">
+                  <span className="absolute inset-x-0 bottom-2 px-3 font-sans font-extrabold text-[14px] sm:text-[15.5px] text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.9)] truncate">
                     {localizedLabel}
                   </span>
                 </button>
@@ -287,28 +248,28 @@ export const HomePage: React.FC = () => {
       {/* 5. BOTTOM 3D COFFEE PLANTATION & CAPPUCCINO BANNER */}
       <section
         aria-label={dict.refPlantationHeadline}
-        className="relative w-full h-[180px] sm:h-[215px] lg:h-[235px] overflow-hidden bg-[#1D352B]"
+        className="relative isolate w-full min-h-[180px] sm:h-[215px] lg:h-[235px] overflow-hidden bg-[#1D352B]"
       >
         <img
           src="/src/assets/images/banner_3d_plantation_clean_1798545629020.jpg"
           alt={dict.refPlantationHeadline}
-          className="absolute inset-0 w-full h-full object-cover object-[center_72%] select-none pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-[center_72%] pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#0C1A13]/25 via-[#0C1A13]/52 to-[#0C1A13]/35"
+          className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0C1A13]/30 via-[#0C1A13]/55 to-[#0C1A13]/35"
         />
 
-        <div className="relative max-w-[1440px] mx-auto h-full px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3.5 sm:gap-6 text-center sm:text-start">
+        <div className="relative z-10 max-w-[1440px] mx-auto h-full px-5 sm:px-8 py-6 sm:py-0 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-3.5 sm:gap-6 text-center sm:text-start">
           <div className="hidden lg:block w-16 shrink-0" aria-hidden="true" />
           <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-6 lg:pe-44">
-            <h2 className="font-display italic font-bold text-white text-[24px] sm:text-[32px] lg:text-[36px] leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            <h2 className="font-display italic font-bold text-white text-[24px] sm:text-[32px] lg:text-[36px] leading-tight [text-shadow:0_2px_10px_rgba(0,0,0,0.9)]">
               {dict.refPlantationHeadline}
             </h2>
             <button
               type="button"
               onClick={() => navigate('catalog')}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#F5D275] to-[#D1932C] hover:from-[#FADE8C] hover:to-[#BF8322] text-[#241208] font-extrabold text-[13px] sm:text-[14px] px-6 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.45)] border border-[#FFE8A8]/70 transition-transform hover:-translate-y-0.5 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#F5D275] to-[#D1932C] hover:from-[#FADE8C] hover:to-[#BF8322] text-[#241208] font-extrabold text-[13px] sm:text-[14px] px-6 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.45)] border border-[#FFE8A8]/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>{dict.refExploreWorld}</span>
               <ArrowRight className={`w-4 h-4 stroke-[2.5] ${locale === 'ar' ? 'rotate-180' : ''}`} aria-hidden="true" />

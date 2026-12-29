@@ -39,8 +39,6 @@ export const ShowcasePackshot: React.FC<ShowcasePackshotProps> = ({
     <img
       src={PACKSHOT_3D_URLS[packKey]}
       alt={alt}
-      loading="lazy"
-      decoding="async"
       referrerPolicy="no-referrer"
       className={className}
     />

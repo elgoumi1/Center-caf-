@@ -126,7 +126,7 @@ export const TopContactBar: React.FC = () => {
             type="button"
             onClick={() => setCartOpen(true)}
             aria-label={`${dict.cart} (${cartSummary.totalItems})`}
-            className="relative inline-flex items-center pe-3.5 text-[#F9F1E4] hover:text-[#ECC476] transition-colors shrink-0"
+            className="relative hidden lg:inline-flex items-center pe-3.5 text-[#F9F1E4] hover:text-[#ECC476] transition-colors shrink-0"
           >
             <ShoppingCart className="w-4 h-4" aria-hidden="true" />
             <span
