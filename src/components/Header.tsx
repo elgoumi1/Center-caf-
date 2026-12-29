@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Menu, Search, ShoppingCart, X } from 'lucide-react';
+import { ChevronDown, Menu, PlayCircle, Search, ShoppingCart, X } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { ALL_SHOWCASE_PRODUCTS } from '../data/homepageShowcase';
+import { HANI_MOHAMED_COPY } from '../data/reciterHaniMohamed';
 import { translateProduct } from '../i18n';
 import { formatCurrency, searchAutocomplete } from '../utils/marketplaceEngine';
 import { CenterCaffeEmblem } from './BrandMarkLogo';
@@ -297,7 +298,7 @@ export const Header: React.FC = () => {
             {/* Desktop Navigation Links */}
             <nav
               aria-label={dict.primaryNavAria}
-              className="hidden lg:flex items-center justify-end gap-4 xl:gap-5"
+              className="hidden lg:flex items-center justify-end gap-2.5 xl:gap-4"
             >
               <button
                 type="button"
@@ -461,6 +462,22 @@ export const Header: React.FC = () => {
               >
                 {dict.refNavContact}
               </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  closeMenus();
+                  navigate('hani-mohamed');
+                }}
+                className={`inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1 rounded-full border text-[12px] font-semibold transition-colors cursor-pointer ${
+                  route === 'hani-mohamed'
+                    ? 'bg-[#562F14] text-[#F2C35B] border-[#562F14]'
+                    : 'bg-[#FFFBF5] text-[#562F14] border-[#DECBAE] hover:bg-[#F2E5D2]'
+                }`}
+              >
+                <PlayCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{(HANI_MOHAMED_COPY[locale] ?? HANI_MOHAMED_COPY.en).menuLabel}</span>
+              </button>
             </nav>
 
             {/* Full-Width Rounded Search Bar with Espresso Search Button */}
@@ -611,6 +628,14 @@ export const Header: React.FC = () => {
               className="text-start px-3 py-2 rounded-lg font-semibold text-[#9A6B2F] hover:bg-[#F2E5D2]"
             >
               {dict.refNavContact}
+            </button>
+            <button
+              type="button"
+              onClick={() => { closeMenus(); navigate('hani-mohamed'); }}
+              className="col-span-2 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg font-bold bg-[#562F14] text-[#F2C35B] hover:bg-[#3F2211]"
+            >
+              <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{(HANI_MOHAMED_COPY[locale] ?? HANI_MOHAMED_COPY.en).menuLabel}</span>
             </button>
           </nav>
         )}

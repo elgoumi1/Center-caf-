@@ -18,6 +18,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { FloatingContactButtons } from './components/FloatingContactButtons';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { HaniMohamedPlayerView } from './components/HaniMohamedPlayerView';
 import { HomePage } from './components/HomePage';
 import { OfflineIndicator } from './components/PWAInstallButton';
 import { ProductDetailView } from './components/ProductDetailView';
@@ -53,6 +54,8 @@ const MarketplaceShell: React.FC = () => {
         return <LegalDocumentView pageKey="terms" />;
       case 'disclaimer':
         return <LegalDocumentView pageKey="disclaimer" />;
+      case 'hani-mohamed':
+        return <HaniMohamedPlayerView />;
       case 'compare':
         return <CompareView />;
       case 'wishlist':

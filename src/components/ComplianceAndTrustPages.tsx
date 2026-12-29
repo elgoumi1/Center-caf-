@@ -108,12 +108,12 @@ export const ContactUsPage: React.FC = () => {
           <div className="space-y-4 text-sm">
             <a
               href="mailto:mohamedelgoumi60@gmail.com"
-              className="flex items-start gap-3 p-3.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#9A6B2F] transition-colors"
+              className="flex items-start gap-3 p-3.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#2563EB] transition-colors"
             >
-              <Mail className="w-4 h-4 text-[#9A6B2F] shrink-0 mt-0.5" aria-hidden="true" />
+              <Mail className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="text-xs text-[#52525B]">{dict.emailAddressLabel}</p>
-                <p dir="ltr" className="font-medium text-[#18181B] truncate">
+                <p dir="ltr" className="font-medium text-[#2563EB] truncate">
                   mohamedelgoumi60@gmail.com
                 </p>
               </div>
@@ -121,12 +121,12 @@ export const ContactUsPage: React.FC = () => {
 
             <a
               href="tel:+212714640107"
-              className="flex items-start gap-3 p-3.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#9A6B2F] transition-colors"
+              className="flex items-start gap-3 p-3.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#2563EB] transition-colors"
             >
-              <Phone className="w-4 h-4 text-[#9A6B2F] shrink-0 mt-0.5" aria-hidden="true" />
+              <Phone className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <p className="text-xs text-[#52525B]">{dict.contactPhoneLabel}</p>
-                <p dir="ltr" className="font-mono-tabular font-medium text-[#18181B]">
+                <p dir="ltr" className="font-mono-tabular font-medium text-[#2563EB]">
                   +212714640107
                 </p>
               </div>

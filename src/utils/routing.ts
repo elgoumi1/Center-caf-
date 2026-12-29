@@ -16,7 +16,8 @@ export type ActiveRoute =
   | 'privacy-policy'
   | 'terms'
   | 'disclaimer'
-  | 'blog';
+  | 'blog'
+  | 'hani-mohamed';
 
 export interface ParsedLocationState {
   route: ActiveRoute;
@@ -31,6 +32,7 @@ const STATIC_PATH_ROUTE_MAP: Record<string, ActiveRoute> = {
   '/terms': 'terms',
   '/disclaimer': 'disclaimer',
   '/blog': 'blog',
+  '/hani-mohamed': 'hani-mohamed',
 };
 
 const VIEW_PARAM_ROUTE_MAP: Record<string, ActiveRoute> = {
@@ -45,6 +47,7 @@ const VIEW_PARAM_ROUTE_MAP: Record<string, ActiveRoute> = {
   orders: 'orders',
   seller: 'seller',
   admin: 'admin',
+  'hani-mohamed': 'hani-mohamed',
 };
 
 export function normalizePathname(pathname: string): string {
@@ -104,6 +107,8 @@ export function buildPathForRoute(
       return '/disclaimer';
     case 'blog':
       return opts?.blogSlug ? `/blog/${opts.blogSlug}` : '/blog';
+    case 'hani-mohamed':
+      return '/hani-mohamed';
     case 'product':
       return opts?.productId ? `/?product=${encodeURIComponent(opts.productId)}` : '/?view=catalog';
     case 'catalog':

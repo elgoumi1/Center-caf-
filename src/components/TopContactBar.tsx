@@ -28,9 +28,9 @@ export const TopContactBar: React.FC = () => {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           <a
             href="mailto:mohamedelgoumi60@gmail.com"
-            className="inline-flex items-center gap-1.5 text-[#F9F1E4] hover:text-[#ECC476] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[#60A5FA] hover:text-[#93C5FD] transition-colors whitespace-nowrap"
           >
-            <Mail className="w-3.5 h-3.5 text-[#F9F1E4] shrink-0" aria-hidden="true" />
+            <Mail className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" aria-hidden="true" />
             <span dir="ltr" className="font-medium">
               mohamedelgoumi60@gmail.com
             </span>
@@ -38,9 +38,9 @@ export const TopContactBar: React.FC = () => {
 
           <a
             href="tel:+212714640107"
-            className="inline-flex items-center gap-1.5 text-[#F9F1E4] hover:text-[#ECC476] transition-colors font-mono-tabular whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[#60A5FA] hover:text-[#93C5FD] transition-colors font-mono-tabular whitespace-nowrap"
           >
-            <Phone className="w-3.5 h-3.5 text-[#F9F1E4] shrink-0" aria-hidden="true" />
+            <Phone className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" aria-hidden="true" />
             <span dir="ltr" className="font-medium">
               +212714640107
             </span>

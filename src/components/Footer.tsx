@@ -34,16 +34,16 @@ export const Footer: React.FC = () => {
           <div className="pt-2 space-y-1.5 text-xs">
             <a
               href="mailto:mohamedelgoumi60@gmail.com"
-              className="flex items-center gap-2 text-[#F5E9D6] hover:text-[#F0C969]"
+              className="flex items-center gap-2 text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-[#E6B85C]" aria-hidden="true" />
+              <Mail className="w-3.5 h-3.5 text-[#60A5FA]" aria-hidden="true" />
               <span dir="ltr">mohamedelgoumi60@gmail.com</span>
             </a>
             <a
               href="tel:+212714640107"
-              className="flex items-center gap-2 text-[#F5E9D6] hover:text-[#F0C969] font-mono-tabular"
+              className="flex items-center gap-2 text-[#60A5FA] hover:text-[#93C5FD] transition-colors font-mono-tabular"
             >
-              <Phone className="w-3.5 h-3.5 text-[#E6B85C]" aria-hidden="true" />
+              <Phone className="w-3.5 h-3.5 text-[#60A5FA]" aria-hidden="true" />
               <span dir="ltr">+212714640107</span>
             </a>
             <a
